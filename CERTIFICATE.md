@@ -65,7 +65,7 @@ for n = 6.
 
 | What | Repository path | Author and date | Coverage | Result | Independence / shared code or data |
 |---|---|---|---|---|---|
-| The computation behind the published values | `logs/no3_3d/proof_n5/` (256 + 560 cases), `docs/paper.tex` | Athanor lab, AI assisted, August 2026 | n = 5, 41 points, cases with symmetry reduction | UNSATISFIABLE reported for every case; no proof traces kept | The producer; its case coverage was audited on 13 Nov 2026 (first section) |
+| The computation behind the published values | `logs/no3_3d/proof_n5/` (256 + 560 cases), `docs/paper.tex` | Athanor lab, AI assisted; date not stated in the repository (the entry dates from 19 Aug 2026) | n = 5, 41 points, cases with symmetry reduction | UNSATISFIABLE reported for every case; no proof traces kept | The producer; its case coverage was audited on 13 Nov 2026 (first section) |
 | Independent check with proofs, n = 3 and 4: one formula each, DRAT proof checked | `tools/a7_upper/encode_card.py`, `check_small.sh`; `logs/small-upper-2026-11-29/proofs-n3-n4.log` | the lab's guide (Claude), 29 Nov 2026 | 17 points at n = 3; 29 points at n = 4 | UNSATISFIABLE; both proofs `s VERIFIED` by drat-trim | Written from the definition for the a(7) work; shares nothing with the earlier computation |
 | Independent check with proofs, n = 5: 715 cases by the deficit profile of one direction, DRAT proofs checked | `tools/a7_upper/encode_card_levels.py`, `run_cases.sh`, `control_profiles.py`; `logs/small-upper-2026-11-29/` | the lab's guide, 29 Nov 2026 | 41 points at n = 5 | UNSATISFIABLE in every case; all 715 proofs `s VERIFIED` by drat-trim | Shares nothing with the earlier computation: another encoder, another case split, no symmetry reduction |
 
