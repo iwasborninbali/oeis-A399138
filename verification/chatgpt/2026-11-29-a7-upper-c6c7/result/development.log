@@ -1,0 +1,137 @@
+Initial runs: g++ -O3 -std=c++17 -Wall -Wextra c5.cpp -o /tmp/c6c7-c5
+COMMAND /usr/bin/time -p /tmp/c6c7-c5 7 93 0 -1 0
+n=7 K=93 patterns=132 planar_nodes=53246 triples=16427
+cases=9261 range=0:9261 full=2 audit=0
+EXHAUSTED range=0:9261 cnodes=119691 forcedbad=4926 capbad=552 leaves=960 gnodes=0 directbad=0 leafcases=253
+real 0.48
+user 0.47
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c6c7-c5 7 93 0 -1 1
+n=7 K=93 patterns=132 planar_nodes=53246 triples=16427
+cases=9261 range=0:9261 full=2 audit=1
+EXHAUSTED range=0:9261 cnodes=317743 forcedbad=0 capbad=0 leaves=146124 gnodes=0 directbad=146124 leafcases=957
+real 2.84
+user 2.83
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c6c7-c5 7 92 0 -1 0
+n=7 K=92 patterns=132 planar_nodes=53246 triples=16427
+cases=343 range=0:343 full=1 audit=0
+EXHAUSTED range=0:343 cnodes=223443 forcedbad=132256 capbad=1958010 leaves=158120 gnodes=3856020 directbad=0 leafcases=343
+real 66.86
+user 66.75
+sys 0.03
+exit=0
+COMMAND /usr/bin/time -p /tmp/c6c7-c5 4 28 0 -1 0
+n=4 K=28 patterns=11 planar_nodes=106 triples=376
+cases=1 range=0:1 full=0 audit=0
+WITNESS 0,0,0 0,0,1 0,1,2 0,1,3 0,2,0 0,2,1 0,3,2 0,3,3 1,0,2 1,0,3 1,1,3 1,2,0 1,3,0 1,3,1 2,0,0 2,0,1 2,1,0 2,2,3 2,3,2 2,3,3 3,0,2 3,0,3 3,1,0 3,1,1 3,2,2 3,2,3 3,3,0 3,3,1
+SAT case=0
+real 0.17
+user 0.16
+sys 0.00
+exit=2
+COMMAND /usr/bin/time -p /tmp/c6c7-c5 4 29 0 -1 0
+n=4 K=29 patterns=11 planar_nodes=106 triples=376
+cases=64 range=0:64 full=1 audit=0
+EXHAUSTED range=0:64 cnodes=940 forcedbad=216 capbad=1192 leaves=496 gnodes=1944 directbad=0 leafcases=64
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c6c7-c5 5 40 0 -1 0
+n=5 K=40 patterns=32 planar_nodes=779 triples=1858
+cases=1 range=0:1 full=0 audit=0
+real 145.01
+user 144.92
+sys 0.00
+exit=143 (SIGTERM, stopped by author after 145 s; 0/1 outer cases exhausted)
+COMMAND /usr/bin/time -p /tmp/c6c7-c5 5 41 0 -1 0
+n=5 K=41 patterns=32 planar_nodes=779 triples=1858
+cases=1 range=0:1 full=0 audit=0
+real 145.01
+user 144.85
+sys 0.01
+exit=143 (SIGTERM, stopped by author after 145 s; 0/1 outer cases exhausted)
+Exploratory planar counts: /tmp/planarcounts (generate(n,2), n=4,5,7; deficit 0,1,2)
+4 11 204 998
+5 32 840 8242
+7 132 15532 471860
+COMMAND g++ -O3 -std=c++17 -Wall -Wextra completion_test.cpp -o /tmp/c6c7-control
+In file included from completion_test.cpp:3:
+c5.cpp: In function 'int original_c5_main(int, char**)':
+c5.cpp:44:1: warning: control reaches end of non-void function [-Wreturn-type]
+   44 | }
+      | ^
+COMMAND /usr/bin/time -p /tmp/c6c7-control 4 /tmp/c6c7-n4.txt (prior generated witness)
+n=4 K=28 patterns=11 planar_nodes=106 triples=376
+third table checked unordered triples=41664
+residual tests=200 yes=100 no=100 completion_nodes=1063
+dense seed=16 available=21 K=28 SAT nodes=35 (witness checked)
+dense seed=16 available=21 K=29 EXHAUSTED nodes=9 (conditional on seed)
+real 0.02
+user 0.02
+sys 0.00
+COMMAND /usr/bin/time -p /tmp/c6c7-control 5 /tmp/c6c7-n5.txt (base archive witness)
+n=5 K=40 patterns=32 planar_nodes=779 triples=1858
+third table checked unordered triples=317750
+residual tests=200 yes=100 no=100 completion_nodes=1093
+dense seed=28 available=17 K=40 SAT nodes=23 (witness checked)
+dense seed=28 available=17 K=41 EXHAUSTED nodes=5 (conditional on seed)
+real 0.07
+user 0.07
+sys 0.00
+COMMAND g++ -O3 -std=c++17 -Wall -Wextra positive5.cpp -o /tmp/c6c7-pos5
+In file included from positive5.cpp:3:
+c5.cpp: In function 'int original_c5_main(int, char**)':
+c5.cpp:44:1: warning: control reaches end of non-void function [-Wreturn-type]
+   44 | }
+      | ^
+COMMAND /usr/bin/time -p /tmp/c6c7-pos5
+n=5 K=40 patterns=32 planar_nodes=779 triples=1858
+best conflicts=45 restart=0 step=0
+best conflicts=44 restart=0 step=1
+best conflicts=43 restart=0 step=4
+best conflicts=39 restart=0 step=10
+best conflicts=34 restart=0 step=11
+best conflicts=33 restart=0 step=17
+best conflicts=30 restart=0 step=18
+best conflicts=29 restart=0 step=183
+best conflicts=28 restart=0 step=184
+best conflicts=27 restart=0 step=201
+best conflicts=26 restart=0 step=362
+best conflicts=25 restart=0 step=363
+best conflicts=23 restart=0 step=366
+best conflicts=20 restart=0 step=523
+best conflicts=19 restart=0 step=596
+best conflicts=18 restart=0 step=1808
+best conflicts=16 restart=0 step=1847
+best conflicts=14 restart=0 step=4935
+best conflicts=13 restart=0 step=8108
+best conflicts=12 restart=0 step=8807
+best conflicts=11 restart=0 step=11306
+best conflicts=10 restart=0 step=11388
+best conflicts=9 restart=0 step=11748
+best conflicts=7 restart=0 step=12758
+best conflicts=6 restart=0 step=17604
+best conflicts=5 restart=0 step=17938
+best conflicts=4 restart=0 step=18446
+best conflicts=3 restart=0 step=27322
+best conflicts=2 restart=0 step=28446
+best conflicts=1 restart=1 step=26560
+WITNESS 0,0,1 0,1,0 0,1,1 0,2,3 0,2,4 0,3,0 0,3,2 0,4,2 0,4,4 1,0,2 1,0,3 1,1,1 1,2,4 1,3,0 1,3,1 1,4,2 1,4,4 2,0,0 2,0,1 2,1,0 2,1,4 2,3,3 2,3,4 2,4,1 2,4,3 3,0,2 3,0,3 3,1,2 3,1,4 3,2,0 3,3,4 3,4,1 3,4,3 4,0,0 4,1,2 4,1,3 4,2,0 4,2,1 4,3,1 4,3,2
+COMPLETED seed=39 restart=6 step=26300 gnodes=700
+real 0.46
+user 0.46
+sys 0.00
+Independent Python witness checks: n=4 K=28, n=5 K=40 passed
+COMMAND /usr/bin/time -p /tmp/c6c7-control 5 witness-5-40.txt (new independently found witness)
+n=5 K=40 patterns=32 planar_nodes=779 triples=1858
+third table checked unordered triples=317750
+residual tests=200 yes=100 no=100 completion_nodes=1193
+dense seed=28 available=14 K=40 SAT nodes=15 (witness checked)
+dense seed=28 available=14 K=41 EXHAUSTED nodes=3 (conditional on seed)
+real 0.08
+user 0.08
+sys 0.00
