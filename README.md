@@ -5,7 +5,7 @@
 
 - [A399138](https://oeis.org/A399138), no three collinear in the n X n X n grid: a(1..6): **approved** (2026-11-13: gap found: upper-bound proofs for n = 5, 6 not retained). Certificate: partial.
 - [A399138](https://oeis.org/A399138), delete our false comment on layer profiles; witness file n = 1..11 (a(9) >= 116, a(10) >= 138, a(11) >= 164): **approved** (2026-11-28: approved: the live entry (revision #43 of 18 Nov 2026) has the witness file and no layer-profile comment; no open draft (seen 28 Nov 2026)). Certificate: complete.
-- [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 91 by our own runs: **verified** (2026-11-28: certificate complete for a(7) <= 91: no 94-, 93-, 92-point set by the guide's SAT runs with the plane lemma (checked proofs; 92 points as 343 cases) and by the agent's second and third deliveries (rerun by the guide with the same counters)). Certificate: complete.
+- [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 90 by our own runs: **verified** (2026-11-28: certificate complete for a(7) <= 90: no 91-point set by the guide's SAT runs (854 cases, checked proofs) and by the agent's fourth delivery (35 cases, rerun by the guide with the same counters)). Certificate: complete.
 
 Rules and the full registry: [athanor-oeis](https://github.com/iwasborninbali/athanor-oeis/blob/main/REGISTRY.md).
 <!-- oeis-status:end -->
