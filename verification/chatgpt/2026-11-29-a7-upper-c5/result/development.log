@@ -1,0 +1,271 @@
+Development history. Progress lines are losslessly compacted as rows of six integers: completed cnodes forcedbad capbad leaves gnodes.
+Initial compilation: g++ -O3 -std=c++17 c5.cpp -o /tmp/c5. The initial prototype corresponds to final audit=0, except leaf counting occurs after geometric/capacity pruning and progress was printed every 1000 cases.
+Leaf prototype: defer all geometry/capacity checks until singleton domains, then count leaf and use bans(); final audit=1 adds direct triple enumeration. Compilation: g++ -O3 -std=c++17 -Wall -Wextra leaf.cpp -o /tmp/c5leaf (no warnings).
+Prototype recompile: g++ -O3 -std=c++17 -Wall -Wextra c5.cpp -o /tmp/c5; warning -Wmisleading-indentation on final return after branch loop; fixed by line break in final code.
+Final compilation: g++ -O3 -std=c++17 -Wall -Wextra c5.cpp -o /tmp/c5final (no warnings).
+
+COMMAND /usr/bin/time -p /tmp/c5 7 94 0 1000
+n=7 K=94 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:1000 full=3
+1000 1000 0 0 0 0
+EXHAUSTED range=0:1000 cnodes=1000 forcedbad=0 capbad=0 leaves=0 gnodes=0
+real 0.14
+user 0.13
+sys 0.00
+
+COMMAND /usr/bin/time -p /tmp/c5 7 94 0 -1
+n=7 K=94 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=3
+1000 1000 0 0 0 0
+2000 2000 0 0 0 0
+3000 3000 0 0 0 0
+4000 4000 0 0 0 0
+5000 5000 0 0 0 0
+6000 6000 0 0 0 0
+7000 7128 0 0 0 0
+8000 10368 0 0 0 0
+9000 11372 4 0 0 0
+10000 12372 4 0 0 0
+11000 13388 4 0 0 0
+12000 14512 4 0 0 0
+13000 16312 4 0 0 0
+14000 18328 4 0 0 0
+15000 19856 4 0 0 0
+16000 22444 8 0 0 0
+17000 23444 8 0 0 0
+18000 24472 8 0 0 0
+19000 25488 8 0 0 0
+20000 26488 8 0 0 0
+21000 27488 8 0 0 0
+22000 30604 12 0 0 0
+23000 33720 16 0 0 0
+24000 34720 16 0 0 0
+25000 36108 16 0 0 0
+26000 38716 16 0 0 0
+27000 40512 16 0 0 0
+28000 41512 16 0 0 0
+29000 42544 48 0 0 0
+30000 43544 48 0 0 0
+31000 44544 48 0 0 0
+32000 45544 48 0 0 0
+33000 47404 48 0 0 0
+34000 48404 48 0 0 0
+35000 49468 48 0 0 0
+36000 50660 48 0 0 0
+37000 51660 48 0 0 0
+38000 54592 48 0 0 0
+39000 56644 48 0 0 0
+40000 58408 48 0 0 0
+41000 59408 48 0 0 0
+42000 60408 48 0 0 0
+42875 61283 48 0 0 0
+EXHAUSTED range=0:42875 cnodes=61283 forcedbad=48 capbad=0 leaves=0 gnodes=0
+real 0.48
+user 0.47
+sys 0.01
+
+COMMAND /usr/bin/time -p /tmp/c5 3 16 0 -1
+n=3 K=16 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=1
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+
+COMMAND /usr/bin/time -p /tmp/c5 3 17 0 -1
+n=3 K=17 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=2
+27 27 0 1 0 0
+EXHAUSTED range=0:27 cnodes=27 forcedbad=0 capbad=1 leaves=0 gnodes=0
+real 0.00
+user 0.00
+sys 0.00
+
+COMMAND /usr/bin/time -p /tmp/c5leaf 7 94 0 -1
+n=7 K=94 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=3
+1000 1000 0 0 0 0
+2000 2000 0 0 0 0
+3000 3000 0 0 0 0
+4000 4000 0 0 0 0
+5000 5000 0 0 0 0
+6000 6000 0 0 0 0
+7000 7128 0 0 0 0
+8000 10368 0 0 0 0
+9000 11460 48 0 48 0
+10000 12460 48 0 48 0
+11000 13476 48 0 48 0
+12000 14600 48 0 48 0
+13000 16400 48 0 48 0
+14000 18416 48 0 48 0
+15000 19944 48 0 48 0
+16000 22684 128 0 128 0
+17000 23684 128 0 128 0
+18000 24712 128 0 128 0
+19000 25728 128 0 128 0
+20000 26728 128 0 128 0
+21000 27728 128 0 128 0
+22000 30996 208 0 208 0
+23000 34200 256 0 256 0
+24000 35200 256 0 256 0
+25000 36588 256 0 256 0
+26000 39196 256 0 256 0
+27000 40992 256 0 256 0
+28000 41992 256 0 256 0
+29000 43984 768 0 768 0
+30000 44984 768 0 768 0
+31000 45984 768 0 768 0
+32000 46984 768 0 768 0
+33000 48844 768 0 768 0
+34000 49844 768 0 768 0
+35000 50908 768 0 768 0
+36000 52100 768 0 768 0
+37000 53100 768 0 768 0
+38000 56032 768 0 768 0
+39000 58084 768 0 768 0
+40000 59848 768 0 768 0
+41000 60848 768 0 768 0
+42000 61848 768 0 768 0
+42875 62723 768 0 768 0
+EXHAUSTED range=0:42875 cnodes=62723 forcedbad=768 capbad=0 leaves=768 gnodes=0
+real 0.47
+user 0.46
+sys 0.00
+
+COMMAND /usr/bin/time -p /tmp/c5leaf 3 16 0 -1
+n=3 K=16 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=1
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+
+COMMAND /usr/bin/time -p /tmp/c5 7 95 0 -1
+n=7 K=95 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=4
+1000 1000 0 0 0 0
+2000 2000 0 0 0 0
+3000 3000 0 0 0 0
+4000 4000 0 0 0 0
+5000 5000 0 0 0 0
+6000 6000 0 0 0 0
+7000 7000 0 0 0 0
+8000 8000 0 0 0 0
+9000 9000 0 0 0 0
+10000 10000 0 0 0 0
+11000 11000 0 0 0 0
+12000 12000 0 0 0 0
+13000 13000 0 0 0 0
+14000 14132 0 0 0 0
+15000 15132 0 0 0 0
+16000 16132 0 0 0 0
+17000 17132 0 0 0 0
+18000 18132 0 0 0 0
+19000 19132 0 0 0 0
+20000 20132 0 0 0 0
+21000 21132 0 0 0 0
+22000 22132 0 0 0 0
+23000 23132 0 0 0 0
+24000 24132 0 0 0 0
+25000 25132 0 0 0 0
+26000 26148 0 0 0 0
+27000 27148 0 0 0 0
+28000 28148 0 0 0 0
+29000 29148 0 0 0 0
+30000 30148 0 0 0 0
+31000 31148 0 0 0 0
+32000 32224 0 0 0 0
+33000 33224 0 0 0 0
+34000 34224 0 0 0 0
+35000 35224 0 0 0 0
+36000 36224 0 0 0 0
+37000 37224 0 0 0 0
+38000 38224 0 0 0 0
+39000 39224 0 0 0 0
+40000 40224 0 0 0 0
+41000 41224 0 0 0 0
+42000 42224 0 0 0 0
+42875 43099 0 0 0 0
+EXHAUSTED range=0:42875 cnodes=43099 forcedbad=0 capbad=0 leaves=0 gnodes=0
+real 0.44
+user 0.44
+sys 0.00
+
+COMMAND /usr/bin/time -p /tmp/c5leaf 3 17 0 -1
+n=3 K=17 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=2
+27 29 0 2 2 0
+EXHAUSTED range=0:27 cnodes=29 forcedbad=0 capbad=2 leaves=2 gnodes=0
+real 0.00
+user 0.00
+sys 0.00
+
+COMMAND final merged source: commands shown below
+COMMAND /usr/bin/time -p /tmp/c5final 3 16 0 -1 0
+n=3 K=16 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=1 audit=0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+COMMAND /usr/bin/time -p /tmp/c5final 3 17 0 -1 0
+n=3 K=17 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=2 audit=0
+EXHAUSTED range=0:27 cnodes=27 forcedbad=0 capbad=1 leaves=0 gnodes=0 directbad=0 leafcases=0
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c5final 3 16 0 -1 1
+n=3 K=16 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=1 audit=1
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+COMMAND /usr/bin/time -p /tmp/c5final 3 17 0 -1 1
+n=3 K=17 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=2 audit=1
+EXHAUSTED range=0:27 cnodes=29 forcedbad=0 capbad=2 leaves=2 gnodes=0 directbad=0 leafcases=1
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c5final 7 95 0 -1 0
+n=7 K=95 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=4 audit=0
+EXHAUSTED range=0:42875 cnodes=43099 forcedbad=0 capbad=0 leaves=0 gnodes=0 directbad=0 leafcases=0
+real 0.48
+user 0.46
+sys 0.01
+exit=0
+COMMAND /usr/bin/time -p /tmp/c5final 7 94 0 -1 0
+n=7 K=94 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=3 audit=0
+EXHAUSTED range=0:42875 cnodes=61283 forcedbad=48 capbad=0 leaves=0 gnodes=0 directbad=0 leafcases=0
+real 0.47
+user 0.46
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c5final 7 94 0 -1 1
+n=7 K=94 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=3 audit=1
+EXHAUSTED range=0:42875 cnodes=62723 forcedbad=0 capbad=0 leaves=768 gnodes=0 directbad=768 leafcases=12
+real 0.47
+user 0.47
+sys 0.00
+exit=0
+
+COMMAND /usr/bin/time -p /tmp/c5final 7 95 0 -1 1
+n=7 K=95 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=4 audit=1
+EXHAUSTED range=0:42875 cnodes=43099 forcedbad=0 capbad=0 leaves=0 gnodes=0 directbad=0 leafcases=0
+real 0.45
+user 0.44
+sys 0.00
