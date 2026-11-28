@@ -1,0 +1,5 @@
+brute force: 2 sets of 16 points with no three collinear
+plane lemma holds on every one of them (a full plane in each direction)
+encoder without a case: 2 models on the point variables; equal to brute force: True
+encoder with each of the 27 cases: models equal to the brute-force solutions with those planes full (sum over cases 16)
+CONTROL PASSED

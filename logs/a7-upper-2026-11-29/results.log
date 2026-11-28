@@ -1,2 +1,4 @@
 2026-11-28T16:14:41Z n=7 K=98: UNSATISFIABLE after 0.3 s; K=97: UNSATISFIABLE after 15 s; K=96: UNSATISFIABLE after 136 s (foreground runs of 29 Nov 00:13 WITA, cadical 1.7.4, no proofs kept)
 2026-11-28T16:26:51Z n=7 K=95: UNSATISFIABLE after 729 s (limit 21600 s, with proof); cnf sha256 c287d17b4572b85a
+2026-11-28T17:50:50Z n=7 K=94: UNSATISFIABLE after 5768 s (limit 86400 s); cnf sha256 c7fda30a00b30dda
+2026-11-28T18:46:09Z n=7 K=93 (plain formula, no lemma): run a7-k93 started 2026-11-28T16:14Z was stopped by the guide unfinished, no answer; reason: the cores were needed for the case runs, and K=93 has a checked proof with the plane lemma (runs2/proofs.log)

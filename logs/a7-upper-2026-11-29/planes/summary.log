@@ -1,0 +1,1 @@
+2026-11-28T18:32:57Z n=7 K=92 (encode_card_planes.py): 343 cases, 343 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 0 other; wall 258 s; slowest: case 6,6,6 : s UNSATISFIABLE in 1.2 s ; drat-trim: s VERIFIE

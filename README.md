@@ -5,7 +5,7 @@
 
 - [A399138](https://oeis.org/A399138), no three collinear in the n X n X n grid: a(1..6): **approved** (2026-11-13: gap found: upper-bound proofs for n = 5, 6 not retained). Certificate: partial.
 - [A399138](https://oeis.org/A399138), delete our false comment on layer profiles; witness file n = 1..11 (a(9) >= 116, a(10) >= 138, a(11) >= 164): **approved** (2026-11-28: approved: the live entry (revision #43 of 18 Nov 2026) has the witness file and no layer-profile comment; no open draft (seen 28 Nov 2026)). Certificate: complete.
-- [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 94 by our own runs: **verified** (2026-11-28: certificate complete: no 98-, 97-, 96-, 95-point set by the guide's SAT runs with checked proofs and by a ChatGPT agent's independent exhaustive search; reply sent to Edd Withers). Certificate: complete.
+- [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 91 by our own runs: **verified** (2026-11-28: certificate complete for a(7) <= 91: no 94-, 93-, 92-point set by the guide's SAT runs with the plane lemma (checked proofs; 92 points as 343 cases) and by the agent's second and third deliveries (rerun by the guide with the same counters)). Certificate: complete.
 
 Rules and the full registry: [athanor-oeis](https://github.com/iwasborninbali/athanor-oeis/blob/main/REGISTRY.md).
 <!-- oeis-status:end -->
@@ -20,18 +20,27 @@ The witnesses also give a(7) ≥ 73, a(8) ≥ 94, a(9) ≥ 116, a(10) ≥ 138 an
 
 ## Upper bound for a(7)
 
-73 <= a(7) <= 94. The elementary bound is 2 n^2 = 98. **Edd Withers** showed in November 2026 that no 98-point set exists
+73 <= a(7) <= 91. The elementary bound is 2 n^2 = 98. **Edd Withers** showed in November 2026 that no 98-point set exists
 (a(7) <= 97): a 98-point set would need exactly two points on every axis-parallel line, and the resulting SAT instance is
 unsatisfiable ([his package](https://github.com/elder-plinius/V3R1T4S/pull/1207)). We checked that with our own encoder
-and proof, and extended it: with a size constraint in place of "exactly two", sets of 97, 96 and 95 points are impossible
-as well, each with a DRAT proof accepted by drat-trim (`tools/a7_upper/`, `logs/a7-upper-2026-11-29/`). A ChatGPT agent
-confirmed all four cases independently by an exhaustive search over full coordinate planes
-(`verification/chatgpt/2026-11-29-a7-upper/`). Details and hashes: [CERTIFICATE.md](CERTIFICATE.md).
+and proof, and extended it in two steps (29 Nov 2026):
+
+- With a size constraint in place of "exactly two", sets of 97, 96 and 95 points are impossible as well, each with a DRAT
+  proof accepted by drat-trim (`tools/a7_upper/encode_card.py`).
+- A set of 98 - D points must have at least 7 - D coordinate planes with 14 points in each direction (a plane holds at
+  most 14, and the seven planes of one direction share the D missing points). With this added to the formula, sets of
+  94 and 93 points are impossible (one proof each), and so are sets of 92 points (343 cases, one per choice of a full
+  plane in each direction, 343 proofs); `tools/a7_upper/encode_card_planes.py`.
+
+A ChatGPT agent confirmed every case independently with its own programs and without a SAT solver: an exhaustive search
+over the 132 fourteen-point planar solutions placed on the full planes, with an exact completion search for 92 points
+(`verification/chatgpt/2026-11-29-a7-upper*/`). Details, hashes and what is not covered: [CERTIFICATE.md](CERTIFICATE.md).
 
 ```sh
-python3 tools/a7_upper/encode_card.py 7 95 c_7_95.cnf    # "a 95-point set exists"
-cadical c_7_95.cnf k95.drat                              # s UNSATISFIABLE (about 12 minutes on one core)
-drat-trim c_7_95.cnf k95.drat                            # s VERIFIED
+python3 tools/a7_upper/encode_card_planes.py 7 93 c_7_93.cnf    # "a 93-point set exists", with the plane lemma
+cadical c_7_93.cnf k93.drat                                     # s UNSATISFIABLE (about 3 minutes on one core)
+drat-trim c_7_93.cnf k93.drat                                   # s VERIFIED
+python3 tools/a7_upper/encode_card_planes.py 7 92 c.cnf 3 3,0,6 # one of the 343 cases for 92 points: under a second
 ```
 
 ## Correction to a comment in the entry

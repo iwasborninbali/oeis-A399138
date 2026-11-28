@@ -1,0 +1,6 @@
+Solver times of the single formulas with the plane lemma (encode_card_planes.py, CaDiCaL 1.7.3, one core, the runs that
+wrote the proofs checked in proofs.log), read from the terminal on 29 Nov 2026 about 02:15 WITA:
+n=7 K=95: s UNSATISFIABLE, 36.9 s
+n=7 K=94: s UNSATISFIABLE, 84.1 s
+n=7 K=93: s UNSATISFIABLE, 178.4 s
+n=7 K=92: no answer in 500 s (stopped); decided instead by the 343 cases in cases-92.log

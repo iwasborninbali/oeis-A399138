@@ -1,0 +1,3 @@
+n=7 K=92 patterns=132 planar_nodes=53246 triples=16427
+cases=343 range=0:343 full=1 audit=0
+EXHAUSTED range=0:343 cnodes=223443 forcedbad=132256 capbad=1958010 leaves=158120 gnodes=3856020 directbad=0 leafcases=343
