@@ -1,0 +1,5 @@
+n=3 K=16 J=2: 2 admissible sets of at least 16 points, 2 of exactly 16 (brute force); A 6 own-profile cases hold; B 6 profiles of the first direction: each has all its own sets as models and otherwise only larger admissible sets (0 such models in all)
+n=3 K=15 J=3: 90 admissible sets of at least 15 points, 88 of exactly 15 (brute force); A 264 own-profile cases hold; B 10 profiles of the first direction: each has all its own sets as models and otherwise only larger admissible sets (6 such models in all)
+n=3 K=14 J=3: 3208 admissible sets of at least 14 points, 3118 of exactly 14 (brute force); A 9354 own-profile cases hold; B 15 profiles of the first direction: each has all its own sets as models and otherwise only larger admissible sets (276 such models in all)
+n=4 K=28 J=3: 14 admissible sets of at least 28 points, 14 of exactly 28 (all models of encode_card.py); A 42 own-profile cases hold; B 35 profiles of the first direction: each has all its own sets as models and otherwise only larger admissible sets (0 such models in all)
+CONTROL PASSED

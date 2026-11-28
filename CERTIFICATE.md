@@ -38,7 +38,7 @@ Full SAT proof regeneration was not replayed: the split-case proof traces were n
 
 ## Not covered
 
-Witnesses alone establish lower bounds, not exactness. The n=5 and n=6 upper bounds rest on stored SAT solver reports: DRAT traces for split cases are absent; encoding, symmetry and UNSAT results need independent proof. The full written upper-bound argument for n=3 and n=4 was not independently checked here. The claim about two full outer faces and the restricted optimum 39 were not separately replayed. The Guide check is pending.
+Witnesses alone establish lower bounds, not exactness. The n=5 and n=6 upper bounds rest on stored SAT solver reports: DRAT traces for split cases are absent; encoding, symmetry and UNSAT results need independent proof. The full written upper-bound argument for n=3 and n=4 was not independently checked here. (Since 29 Nov 2026 the upper bounds for n = 3, 4 and 5 have checked proofs from a separately written program: see the next section. For n = 6 the gap stands.) The claim about two full outer faces and the restricted optimum 39 were not separately replayed. The Guide check is pending.
 
 ## Guide's independent check
 
@@ -47,6 +47,84 @@ pending
 ## Verdict
 
 partial — The evidence and replay leave the gaps above, and the Guide's independent check is pending.
+
+---
+
+# Certificate for the upper bounds a(3) <= 16, a(4) <= 28, a(5) <= 40 (29 Nov 2026)
+
+## Claim
+
+- No 17-point subset of the 3 x 3 x 3 grid is free of collinear triples; hence a(3) <= 16.
+- No 29-point subset of the 4 x 4 x 4 grid; hence a(4) <= 28.
+- No 41-point subset of the 5 x 5 x 5 grid; hence a(5) <= 40.
+
+With the witnesses of the first section these are the values a(3) = 16, a(4) = 28, a(5) = 40. Nothing is claimed here
+for n = 6.
+
+## Evidence
+
+| What | Repository path | Author and date | Coverage | Result | Independence / shared code or data |
+|---|---|---|---|---|---|
+| The computation behind the published values | `logs/no3_3d/proof_n5/` (256 + 560 cases), `docs/paper.tex` | Athanor lab, AI assisted, August 2026 | n = 5, 41 points, cases with symmetry reduction | UNSATISFIABLE reported for every case; no proof traces kept | The producer; its case coverage was audited on 13 Nov 2026 (first section) |
+| Independent check with proofs, n = 3 and 4: one formula each, DRAT proof checked | `tools/a7_upper/encode_card.py`, `check_small.sh`; `logs/small-upper-2026-11-29/proofs-n3-n4.log` | the lab's guide (Claude), 29 Nov 2026 | 17 points at n = 3; 29 points at n = 4 | UNSATISFIABLE; both proofs `s VERIFIED` by drat-trim | Written from the definition for the a(7) work; shares nothing with the earlier computation |
+| Independent check with proofs, n = 5: 715 cases by the deficit profile of one direction, DRAT proofs checked | `tools/a7_upper/encode_card_levels.py`, `run_cases.sh`, `control_profiles.py`; `logs/small-upper-2026-11-29/` | the lab's guide, 29 Nov 2026 | 41 points at n = 5 | UNSATISFIABLE in every case; all 715 proofs `s VERIFIED` by drat-trim | Shares nothing with the earlier computation: another encoder, another case split, no symmetry reduction |
+
+Why the 715 cases cover everything. Let S be a set of exactly 41 points of the 5 x 5 x 5 grid with no three collinear (a
+larger admissible set contains one). A plane x = v holds at most 10 points of S (five parallel lines, two each); call 10
+minus that number its deficit d_v. The five planes x = 0..4 partition the grid, so d_0 + ... + d_4 = 50 - 41 = 9: one of
+the 715 ways to write 9 as an ordered sum of five non-negative integers. Inside the plane x = v, for either in-plane
+direction, the deficit is the number of points missing against two per line, so exactly d_v of the 10 auxiliaries "this
+line has at least one point", "this line has at least two points" of its five lines are false. The case formula is the
+formula of `encode_card_levels.py` (clauses (1)-(4) as in the a(7) section) plus these "exactly d_v false" conditions
+for the five planes (clauses (7) of the encoder). With every auxiliary set to the truth of its meaning, S satisfies the
+case formula of its own profile. All 715 case formulas are unsatisfiable, so there is no S.
+
+## Replay
+
+Executed on 29 Nov 2026 WITA (UTC 28 Nov) on the lab's server (6 cores, 12 GB, Ubuntu 24.04), CaDiCaL 1.7.3, drat-trim
+built from https://github.com/marijnheule/drat-trim at commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985.
+
+- `tools/a7_upper/check_small.sh 3:17 4:29`: n = 3, K = 17: UNSATISFIABLE in 0.01 s, proof of 970 bytes, `s VERIFIED`;
+  n = 4, K = 29: UNSATISFIABLE in 0.24 s, proof of 333015 bytes, `s VERIFIED`. CNF and proof SHA-256 in
+  `logs/small-upper-2026-11-29/proofs-n3-n4.log`.
+- n = 5, K = 41 as one formula (`single-formula-attempts.log`): the plain formula and the formula with plane levels gave no
+  answer in 7200 s each. So by cases:
+  `N=5 ARG4=3 ENC=encode_card_levels.py TAG=n5 LIMIT=600 tools/a7_upper/run_cases.sh 41 cases-n5-41-x-profiles.txt 5`
+  (the 715 lines `none none 0:d0,d1,d2,d3,d4`). Each case: encode, `cadical` with a proof, `drat-trim`. 714 cases ended
+  UNSATISFIABLE with `s VERIFIED` (`cases-n5-41.log`, one line per case with the CNF's SHA-256); the profile 2,1,2,2,2
+  ran into the limit of 600 s and was run again with a limit of 7200 s: UNSATISFIABLE in 649 s, proof of 203 MB,
+  `s VERIFIED` in 1630 s (`cases-n5-41-rerun.log`, the same CNF hash). In all: solver time 6094 s, proof checking 11454 s,
+  proofs 3.36 GB (removed after the check). 513 cases take under a second; 15 take more than a minute, the slowest are the
+  profiles with five positive entries (2,1,2,2,2: 649 s; 2,2,2,1,2: 548 s; 1,2,2,2,2: 478 s; 2,2,2,2,1: 453 s).
+- Control of the profile conditions (`tools/a7_upper/control_profiles.py`, `control_profiles.log`): for n = 3 with K = 16,
+  15, 14 (all admissible sets by brute force: 2, 90, 3208 sets of at least K points) and n = 4 with K = 28 (the 14 models
+  of the plain encoder): every set of exactly K points is a model of the case of its own profile, with the profile of
+  one, two and three directions given (6 + 264 + 9354 + 42 checks); and for every profile of the first direction (6, 10,
+  15 and 35 profiles) the models of the case, on the point variables, are that profile's sets and otherwise only larger
+  admissible sets (the auxiliaries may be false where they could be true; such models stand for sets with more than
+  K points and do no harm).
+- The same encoder finds a 40-point set at n = 5 (model checked from the definition by `check_model.py`), 28 at n = 4,
+  16 at n = 3.
+
+## Not covered
+
+- a(6) <= 64: still rests on the stored solver reports of the first section. Measured on 29 Nov 2026: with the profiles
+  of two directions given, the balanced cases of the 65-point question (2,1,1,1,1,1) give no answer in 100 s; a finer
+  split is needed.
+- The proofs are DRAT proofs checked by drat-trim, a C program that is itself not formally verified. The step from the
+  715 cases to the claim is the written argument above, not a machine-checked proof.
+- No ChatGPT agent recount was made for these three bounds; the second, separately written program is the earlier
+  computation, which kept no proofs.
+
+## Guide's independent check
+
+The guide wrote the new programs and ran the controls above. They agree with the earlier computation of the lab on all
+three bounds, and unlike it they leave proofs that a separate checker accepted. The guide did not rerun the earlier
+computation.
+
+## Verdict
+
+complete for the claims of this section: a(3) <= 16, a(4) <= 28, a(5) <= 40.
 
 ---
 

@@ -62,6 +62,11 @@ layers full at n = 5 is 39 (a restricted computational optimum).
 
 `witnesses/a399138.txt` contains coordinates for n = 1…11; `witnesses/A399138_n5_40_nonuniform_cube.txt` is the nonuniform n = 5 optimum. The SAT upper-bound computation for n = 5 and 6 splits the infeasibility questions for 41 and 65 points into cases, using symmetry reduction. The recorded status logs and manifests are in `logs/`; `tools/check_hier.py` and the independently written `tools/audit_coverage_indep.py` check the recorded coverage. **They do not independently establish the truth of the UNSAT lines.** The paper states that DRAT certificates for the cases that were split were not stored because they ran to tens of gigabytes. Thus a full independent proof replay requires regenerating those proofs; the present repository does not contain all exact-value proof certificates. The symmetry and encoding require separate checks. See [verification protocol](docs/VERIFICATION.md) and [paper](docs/paper.tex).
 
+Since 29 Nov 2026 the upper bounds a(3) <= 16, a(4) <= 28 and a(5) <= 40 also have DRAT proofs accepted by drat-trim, from a
+separately written program (`tools/a7_upper/`): one formula each for n = 3 and 4, and for n = 5 the 715 cases given by the
+number of missing points in each of the five planes of one direction (`logs/small-upper-2026-11-29/`). For n = 6 the
+upper bound still rests on the stored solver reports. See the second section of [CERTIFICATE.md](CERTIFICATE.md).
+
 ```sh
 python3 -B check_table.py
 python3 -B tools/verify_witness_lines.py 6 witnesses/sat_witness_n6_64.txt 64

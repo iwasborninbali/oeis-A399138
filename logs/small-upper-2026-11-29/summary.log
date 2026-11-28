@@ -1,0 +1,2 @@
+2026-11-28T22:10:07Z n=5 K=41 (encode_card_levels.py, cases-n5-41-x-profiles.txt): 715 cases, 714 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 1 other; wall 3557 s; slowest solver time 548.4 s
+2026-11-28T22:48:31Z n=5 K=41 (encode_card_levels.py, cases-n5-41-rerun.txt): 1 cases, 1 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 0 other; wall 2279 s; slowest solver time 648.9 s

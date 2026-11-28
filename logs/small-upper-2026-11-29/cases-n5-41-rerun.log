@@ -1,0 +1,1 @@
+case none none 0:2,1,2,2,2 : s UNSATISFIABLE in 648.9 s ; drat-trim: s VERIFIED in 1630 s ; cnf sha256 fc4122063295c0c1a99544ca082b74e9c456bea49fdca8e49be79c211a08bd35 ; proof 203166563 bytes

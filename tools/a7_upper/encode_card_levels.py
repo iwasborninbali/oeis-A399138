@@ -38,15 +38,23 @@ unsatisfiable, no model exists, in particular not the one built from a K-point s
      other two coordinates (in increasing order of axis) are i and j: "this line holds fewer than two points".
      A list of sub-cases covers a case when it runs through all choices of one line from a clause of (5).
 
-Usage: encode_card_levels.py N K OUT.cnf J [CASE [SUB]]
+ (7) Profiles: PROFILES = "a:d0,d1,...;a:..." gives, for direction a, the deficit of each of its n planes
+     (d0 + d1 + ... = D). For a set of exactly K points with these deficits and for each such plane, in either in-plane
+     direction, exactly d of the 2n line auxiliaries of the plane are false (the deficit of a plane is the number of
+     missing points against two per line). Added as "no d+1 of them false" and "no 2n-d+1 of them true". Every set of
+     exactly K points has exactly one profile in direction a, so the profiles with sum D cover all sets.
+
+Usage: encode_card_levels.py N K OUT.cnf J [CASE [SUB [PROFILES]]]     (CASE or SUB may be "none")
 """
 import sys
 from itertools import combinations
 from math import gcd
 
 n, K, out, J = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
-case = sys.argv[5].split(',') if len(sys.argv) > 5 else None
-subcase = [tuple(int(x) for x in item.split(':')) for item in sys.argv[6].split(',')] if len(sys.argv) > 6 and sys.argv[6] else []
+arg = lambda i: sys.argv[i] if len(sys.argv) > i and sys.argv[i] not in ('', 'none') else None
+case = arg(5).split(',') if arg(5) else None
+subcase = [tuple(int(x) for x in item.split(':')) for item in arg(6).split(',')] if arg(6) else []
+profiles = {int(item.split(':')[0]): [int(x) for x in item.split(':')[1].split(',')] for item in arg(7).split(';')} if arg(7) else {}
 pts = [(x, y, z) for x in range(n) for y in range(n) for z in range(n)]
 idx = {p: i + 1 for i, p in enumerate(pts)}
 nvars = len(pts)
@@ -164,6 +172,24 @@ for a in range(3):
         else:
             clauses.append((T[(a, int(tok), 0)],))
 
+for a, ds in profiles.items():                                   # (7)
+    assert len(ds) == n and sum(ds) == D and all(0 <= d <= 2 * n for d in ds), (a, ds, D)
+    for v, d in enumerate(ds):
+        for b in range(3):
+            if b == a:
+                continue
+            c = 3 - a - b
+            aux = []
+            for w in range(n):
+                p = [0, 0, 0]; p[a], p[c] = v, w
+                aux += list(U[(b, tuple(p))])
+            if d + 1 <= 2 * n:
+                for part in combinations(aux, d + 1):
+                    clauses.append(tuple(part))
+            if d >= 1:
+                for part in combinations(aux, 2 * n - d + 1):
+                    clauses.append(tuple(-x for x in part))
+
 for b, i, j in subcase:                                          # (6)
     p = [0, 0, 0]
     o = [x for x in range(3) if x != b]
@@ -174,5 +200,5 @@ with open(out, 'w') as f:
     f.write(f"p cnf {nvars} {len(clauses)}\n")
     for c in clauses:
         f.write(' '.join(map(str, c)) + ' 0\n')
-print(f"n={n} K={K}: {len(triples)} collinear triples, deficit {D}, levels J={J}, case {','.join(case) if case else 'none'}{" sub " + sys.argv[6] if subcase else ""}, "
+print(f"n={n} K={K}: {len(triples)} collinear triples, deficit {D}, levels J={J}, case {','.join(case) if case else 'none'}{" sub " + sys.argv[6] if subcase else ""}{" profiles " + sys.argv[7] if profiles else ""}, "
       f"{nvars} variables, {len(clauses)} clauses")
