@@ -6,3 +6,4 @@
 2026-11-28T16:46:29Z n=7 K=97: drat-trim verdict read again from runs/k97.drat-trim.log: s VERIFIED (the lines above say 'no verdict' because the first reading missed a carriage return)
 2026-11-28T16:46:29Z n=7 K=96: drat-trim verdict read again from runs/k96.drat-trim.log: s VERIFIED (the lines above say 'no verdict' because the first reading missed a carriage return)
 2026-11-28T16:46:29Z n=7 K=95: drat-trim verdict read again from runs/k95.drat-trim.log: s VERIFIED (the lines above say 'no verdict' because the first reading missed a carriage return)
+2026-11-28T18:41:24Z n=7 K=94: UNSATISFIABLE after 5788 s (with proof); cnf sha256 c7fda30a00b30dda; drat-trim: s VERIFIED in 7035 s; proof 1558206759 bytes sha256 20f95ec021b066a5

@@ -1,0 +1,12 @@
+
+c detected empty clause; start verification via backward checking
+
+c 19965 of 20381 clauses in core                            
+
+c 6797448 of 18325959 lemmas in core using 221683459 resolution steps
+
+c 0 RAT lemmas in core; 4899760 redundant literals in core lemmas
+
+s VERIFIED
+
+c verification time: 7034.252 seconds

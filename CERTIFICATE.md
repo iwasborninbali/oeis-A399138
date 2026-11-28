@@ -78,7 +78,7 @@ than two points. A 13-point plane is one of the 15532 thirteen-point planar solu
 
 | What | Repository path | Author and date | Coverage | Result | Independence / shared code or data |
 |---|---|---|---|---|---|
-| Producer A: SAT formulation with a size constraint, solved with a DRAT proof, proof checked | `tools/a7_upper/encode_card.py`, `run_k.sh`, `check_proofs.sh`; logs in `logs/a7-upper-2026-11-29/` | the lab's guide (Claude), 29 Nov 2026 | K = 98, 97, 96, 95 points at n = 7 | UNSATISFIABLE each (CaDiCaL 1.7.3); each proof `s VERIFIED` by drat-trim. K = 94: UNSATISFIABLE after 5768 s, no proof kept from that run | Written from the definition; shares nothing with Withers's package or with the agent's programs; does not use the plane lemma |
+| Producer A: SAT formulation with a size constraint, solved with a DRAT proof, proof checked | `tools/a7_upper/encode_card.py`, `run_k.sh`, `check_proofs.sh`; logs in `logs/a7-upper-2026-11-29/` | the lab's guide (Claude), 29 Nov 2026 | K = 98, 97, 96, 95, 94 points at n = 7 | UNSATISFIABLE each (CaDiCaL 1.7.3); each proof `s VERIFIED` by drat-trim | Written from the definition; shares nothing with Withers's package or with the agent's programs; does not use the plane lemma |
 | The 98-point case in Withers's own formulation | `tools/a7_upper/encode_ceiling.py` | the lab's guide, 28 Nov 2026 | K = 98 | The guide's CNF and Withers's `ceiling98.cnf` are the same set of 17456 clauses; UNSATISFIABLE by CaDiCaL and by MiniSat; the guide's DRAT proof is accepted by drat-trim against Withers's file | Withers's package was read, none of its code was run |
 | Producer B: the same SAT formulation plus the plane lemma as clauses, DRAT proofs checked | `tools/a7_upper/encode_card_planes.py`, `check_planes.sh`, `run_cases.sh`, `control_n3.py`; logs in `logs/a7-upper-2026-11-29/planes/` | the lab's guide, 29 Nov 2026 | K = 95, 94, 93 as one formula each; K = 92 as 343 cases | UNSATISFIABLE each; every proof `s VERIFIED` by drat-trim (3 + 343 proofs) | The guide's own; uses the plane lemma; shares nothing with the agent's programs |
 | Producer C: the SAT formulation with plane levels ("plane full", "plane has at least 13 points") and their count per direction, by cases, DRAT proofs checked | `tools/a7_upper/encode_card_levels.py`, `run_cases.sh`, `control_levels.py`; logs in `logs/a7-upper-2026-11-29/levels/` | the lab's guide, 29 Nov 2026 | K = 91 as 511 + 343 cases | UNSATISFIABLE each; every proof `s VERIFIED` by drat-trim (854 proofs) | The guide's own; uses the plane count in the form (a), (b); no symmetry argument; shares nothing with the agent's programs |
@@ -139,12 +139,14 @@ Executed on 28-29 Nov 2026 (UTC 28 Nov) on the lab's server (6 cores, 12 GB, Ubu
 | 97 | `5a8f046c823a26c14d16c9cd020535e4f3e22fa27e6ba0b2731823e4dc4c882a` | 17 s | 31451468, `8c8679df0f74baf5a248fb3ce81c6a9f326126cc39face0b0cae434d85ece7de` | s VERIFIED, 9 s |
 | 96 | `a57c6598e26dabae0a72211051c6b65af4fa26e0af4919c88b779cf5d79fdc13` | 160 s | 150676071, `31cc08215e124008b09db22ca163516a0e112ad7a48253d23cb427d9b9a2fd0e` | s VERIFIED, 90 s |
 | 95 | `c287d17b4572b85a821fb934d9151ab8b7f4578a239e66777b270f1e02cadd8c` | 729 s | 408616371, `3a31931088ed1bef49a10b9eea4c39fe0fdf19cc0b3dec8501942b1169917c02` | s VERIFIED, 778 s |
+| 94 | `c7fda30a00b30ddae56b67df4b6ba9ca43dc3a9cab5ffacccfb6663c75312e71` | 5788 s | 1558206759, `20f95ec021b066a5e48d180b35b7d96d428f1b931ab6c6cdb766be9f2615c8d6` | s VERIFIED, 7035 s |
 
-  The proofs are not in the repository (up to 409 MB); the commands above regenerate them. Logs:
+  The proofs are not in the repository (up to 1.6 GB); the commands above regenerate them. Logs:
   `logs/a7-upper-2026-11-29/` (`results.log`, `proofs.log`, the drat-trim outputs, the solver log for K = 95). The first
   lines of `proofs.log` say "no verdict" because the script's first reading missed a carriage return in drat-trim's output;
-  the later lines and the drat-trim logs carry the verdicts. The run for K = 94 (`run_k.sh 94 86400`) is the line
-  "K=94: UNSATISFIABLE after 5768 s" in `results.log`; a plain run for K = 93 was stopped unfinished.
+  the later lines and the drat-trim logs carry the verdicts. K = 94 was run twice: without a proof (`run_k.sh 94 86400`,
+  the line "K=94: UNSATISFIABLE after 5768 s" in `results.log`) and with one (`run_k_proof.sh 94 86400`, the last line of
+  `proofs.log`; the check alone took almost two hours). A plain run for K = 93 was stopped unfinished.
 - Producer B, one formula per K: `tools/a7_upper/check_planes.sh 95 94 93` (encode, `cadical` with a proof, `drat-trim`).
 
 | K | CNF SHA-256 | solver time | DRAT proof: bytes, SHA-256 | drat-trim |
@@ -210,7 +212,7 @@ Executed on 28-29 Nov 2026 (UTC 28 Nov) on the lab's server (6 cores, 12 GB, Ubu
 
 - Nothing below 91 points.
 - For 93, 92 and 91 points both methods use the plane count (hand arguments, written out above); for 94 points and
-  above producer A does not use it. No proof was kept for producer A's K = 94 run.
+  above producer A does not use it.
 - For 91 points the agent's program also uses the symmetries of the grid to reduce the cases (a hand argument); the
   guide's 854 cases use no symmetry. The clauses of (b) were controlled on the 3 x 3 x 3 grid only.
 - The proofs are DRAT proofs checked by drat-trim, a C program that is itself not formally verified. The step from the
