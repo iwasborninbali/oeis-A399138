@@ -1,0 +1,579 @@
+Initial command: g++ -O3 -std=c++17 -Wall -Wextra c8.cpp -o /tmp/c8
+COMMAND /tmp/c8 3 15 0 -1
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=0:10
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+COMMAND /tmp/c8 3 16 0 -1
+n=3 K=16 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=4 range=0:4
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+COMMAND /tmp/c8 3 17 0 -1
+n=3 K=17 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=3
+cases=4 range=0:4
+BEGIN 0 types=0,0,0
+DONE 0 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=9 near_splits=0
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=2 geom=0 cap=0 arc=2 leaves=0 gnodes=0 activations=18 near_splits=0
+BEGIN 2 types=0,1,1
+DONE 2 cnodes=3 geom=0 cap=0 arc=3 leaves=0 gnodes=0 activations=27 near_splits=0
+BEGIN 3 types=1,1,1
+DONE 3 cnodes=6 geom=0 cap=0 arc=5 leaves=0 gnodes=0 activations=36 near_splits=0
+EXHAUSTED range=0:4
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /tmp/c8 4 28 0 -1
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=0:10
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,2 0,1,3 0,2,0 0,2,1 0,3,2 0,3,3 1,0,2 1,0,3 1,1,3 1,2,0 1,3,0 1,3,1 2,0,0 2,0,1 2,1,0 2,2,3 2,3,2 2,3,3 3,0,2 3,0,3 3,1,0 3,1,1 3,2,2 3,2,3 3,3,0 3,3,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+COMMAND /tmp/c8 4 29 0 -1
+n=4 K=29 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=3
+cases=4 range=0:4
+BEGIN 0 types=0,0,0
+DONE 0 cnodes=35 geom=2 cap=24 arc=13 leaves=1 gnodes=29 activations=73 near_splits=0
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=49 geom=2 cap=30 arc=18 leaves=1 gnodes=29 activations=78 near_splits=0
+BEGIN 2 types=0,1,1
+DONE 2 cnodes=63 geom=6 cap=31 arc=24 leaves=1 gnodes=29 activations=81 near_splits=0
+BEGIN 3 types=1,1,1
+DONE 3 cnodes=81 geom=9 cap=36 arc=29 leaves=1 gnodes=29 activations=99 near_splits=0
+EXHAUSTED range=0:4
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+Individual classified small-grid controls:
+COMMAND /tmp/c8 3 15 0 1
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=0:1
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+exit=2
+COMMAND /tmp/c8 3 15 1 2
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=1:2
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=3 near_splits=0
+EXHAUSTED range=1:2
+exit=0
+COMMAND /tmp/c8 3 15 2 3
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=2:3
+BEGIN 2 types=0,0,3
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,1 2,0,1 2,0,2 2,1,0 2,1,1 2,2,2
+SAT case=2
+exit=2
+COMMAND /tmp/c8 3 15 3 4
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=3:4
+BEGIN 3 types=0,1,1
+DONE 3 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=3 near_splits=0
+EXHAUSTED range=3:4
+exit=0
+COMMAND /tmp/c8 3 15 4 5
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=4:5
+BEGIN 4 types=0,1,3
+DONE 4 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=5 near_splits=0
+EXHAUSTED range=4:5
+exit=0
+COMMAND /tmp/c8 3 15 5 6
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=5:6
+BEGIN 5 types=0,3,3
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,1 1,0,2 1,1,0 1,2,0 1,2,2 2,0,0 2,1,1 2,1,2 2,2,1
+SAT case=5
+exit=2
+COMMAND /tmp/c8 3 15 6 7
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=6:7
+BEGIN 6 types=1,1,1
+DONE 6 cnodes=15 geom=0 cap=84 arc=0 leaves=8 gnodes=160 activations=3 near_splits=0
+EXHAUSTED range=6:7
+exit=0
+COMMAND /tmp/c8 3 15 7 8
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=7:8
+BEGIN 7 types=1,1,3
+DONE 7 cnodes=7 geom=0 cap=4 arc=0 leaves=0 gnodes=0 activations=5 near_splits=0
+EXHAUSTED range=7:8
+exit=0
+COMMAND /tmp/c8 3 15 8 9
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=8:9
+BEGIN 8 types=1,3,3
+DONE 8 cnodes=11 geom=0 cap=4 arc=4 leaves=0 gnodes=0 activations=11 near_splits=0
+EXHAUSTED range=8:9
+exit=0
+COMMAND /tmp/c8 3 15 9 10
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=9:10
+BEGIN 9 types=3,3,3
+DONE 9 cnodes=39 geom=0 cap=6 arc=22 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=9:10
+exit=0
+COMMAND /tmp/c8 4 28 0 1
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=0:1
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,2 0,1,3 0,2,0 0,2,1 0,3,2 0,3,3 1,0,2 1,0,3 1,1,3 1,2,0 1,3,0 1,3,1 2,0,0 2,0,1 2,1,0 2,2,3 2,3,2 2,3,3 3,0,2 3,0,3 3,1,0 3,1,1 3,2,2 3,2,3 3,3,0 3,3,1
+SAT case=0
+exit=2
+COMMAND /tmp/c8 4 28 1 2
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=1:2
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=14 geom=0 cap=4 arc=7 leaves=0 gnodes=0 activations=15 near_splits=0
+EXHAUSTED range=1:2
+exit=0
+COMMAND /tmp/c8 4 28 2 3
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=2:3
+BEGIN 2 types=0,0,4
+DONE 2 cnodes=34 geom=5 cap=13 arc=9 leaves=0 gnodes=0 activations=28 near_splits=0
+EXHAUSTED range=2:3
+exit=0
+COMMAND /tmp/c8 4 28 3 4
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=3:4
+BEGIN 3 types=0,1,1
+DONE 3 cnodes=14 geom=4 cap=1 arc=6 leaves=0 gnodes=0 activations=3 near_splits=0
+EXHAUSTED range=3:4
+exit=0
+COMMAND /tmp/c8 4 28 4 5
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=4:5
+BEGIN 4 types=0,1,4
+DONE 4 cnodes=14 geom=1 cap=2 arc=8 leaves=0 gnodes=0 activations=17 near_splits=0
+EXHAUSTED range=4:5
+exit=0
+COMMAND /tmp/c8 4 28 5 6
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=5:6
+BEGIN 5 types=0,4,4
+DONE 5 cnodes=30 geom=7 cap=2 arc=14 leaves=0 gnodes=0 activations=11 near_splits=0
+EXHAUSTED range=5:6
+exit=0
+COMMAND /tmp/c8 4 28 6 7
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=6:7
+BEGIN 6 types=1,1,1
+DONE 6 cnodes=16 geom=5 cap=8 arc=4 leaves=1 gnodes=11 activations=9 near_splits=0
+EXHAUSTED range=6:7
+exit=0
+COMMAND /tmp/c8 4 28 7 8
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=7:8
+BEGIN 7 types=1,1,4
+DONE 7 cnodes=18 geom=2 cap=6 arc=5 leaves=0 gnodes=0 activations=17 near_splits=0
+EXHAUSTED range=7:8
+exit=0
+COMMAND /tmp/c8 4 28 8 9
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=8:9
+BEGIN 8 types=1,4,4
+DONE 8 cnodes=42 geom=6 cap=8 arc=20 leaves=0 gnodes=0 activations=11 near_splits=0
+EXHAUSTED range=8:9
+exit=0
+COMMAND /tmp/c8 4 28 9 10
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=9:10
+BEGIN 9 types=4,4,4
+DONE 9 cnodes=66 geom=0 cap=2 arc=36 leaves=0 gnodes=0 activations=12 near_splits=0
+EXHAUSTED range=9:10
+exit=0
+Parallel initial C8 runs (one case per process, up to 4 concurrently):
+COMMAND /usr/bin/time -p /tmp/c8 7 91 0 1
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=0:1
+BEGIN 0 types=0,0,0
+DONE 0 cnodes=6775 geom=14 cap=1004 arc=3007 leaves=0 gnodes=0 activations=8199 near_splits=1852
+EXHAUSTED range=0:1
+real 0.44
+user 0.42
+sys 0.01
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 1 2
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=1:2
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=1611 geom=15 cap=152 arc=815 leaves=0 gnodes=0 activations=2331 near_splits=400
+EXHAUSTED range=1:2
+real 0.22
+user 0.21
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 2 3
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=2:3
+BEGIN 2 types=0,0,2
+DONE 2 cnodes=144 geom=12 cap=24 arc=65 leaves=0 gnodes=0 activations=76 near_splits=9
+EXHAUSTED range=2:3
+real 0.19
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 3 4
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=3:4
+BEGIN 3 types=0,0,3
+DONE 3 cnodes=40 geom=0 cap=16 arc=12 leaves=0 gnodes=0 activations=47 near_splits=0
+EXHAUSTED range=3:4
+real 0.18
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 4 5
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=4:5
+BEGIN 4 types=0,0,7
+DONE 4 cnodes=1057 geom=78 cap=54 arc=650 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=4:5
+real 0.26
+user 0.26
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 5 6
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=5:6
+BEGIN 5 types=0,1,1
+DONE 5 cnodes=500 geom=12 cap=73 arc=220 leaves=0 gnodes=0 activations=444 near_splits=120
+EXHAUSTED range=5:6
+real 0.19
+user 0.19
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 6 7
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=6:7
+BEGIN 6 types=0,1,2
+DONE 6 cnodes=98 geom=6 cap=37 arc=26 leaves=0 gnodes=0 activations=58 near_splits=1
+EXHAUSTED range=6:7
+real 0.18
+user 0.17
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 7 8
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=7:8
+BEGIN 7 types=0,1,3
+DONE 7 cnodes=290 geom=2 cap=69 arc=135 leaves=0 gnodes=0 activations=255 near_splits=22
+EXHAUSTED range=7:8
+real 0.18
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 8 9
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=8:9
+BEGIN 8 types=0,1,7
+DONE 8 cnodes=651 geom=146 cap=31 arc=313 leaves=0 gnodes=0 activations=23 near_splits=0
+EXHAUSTED range=8:9
+real 0.24
+user 0.23
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 9 10
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=9:10
+BEGIN 9 types=0,2,2
+DONE 9 cnodes=128 geom=0 cap=68 arc=30 leaves=0 gnodes=0 activations=12 near_splits=0
+EXHAUSTED range=9:10
+real 0.18
+user 0.17
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 10 11
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=10:11
+BEGIN 10 types=0,2,3
+DONE 10 cnodes=119 geom=0 cap=38 arc=53 leaves=0 gnodes=0 activations=31 near_splits=0
+EXHAUSTED range=10:11
+real 0.18
+user 0.17
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 11 12
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=11:12
+BEGIN 11 types=0,2,7
+DONE 11 cnodes=224 geom=7 cap=10 arc=155 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=11:12
+real 0.22
+user 0.21
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 12 13
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=12:13
+BEGIN 12 types=0,3,3
+DONE 12 cnodes=35 geom=0 cap=16 arc=12 leaves=0 gnodes=0 activations=3 near_splits=0
+EXHAUSTED range=12:13
+real 0.18
+user 0.17
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 13 14
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=13:14
+BEGIN 13 types=0,3,7
+DONE 13 cnodes=179 geom=0 cap=37 arc=101 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=13:14
+real 0.20
+user 0.20
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 14 15
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=14:15
+BEGIN 14 types=0,7,7
+DONE 14 cnodes=199 geom=0 cap=0 arc=144 leaves=0 gnodes=0 activations=15 near_splits=0
+EXHAUSTED range=14:15
+real 0.33
+user 0.32
+sys 0.01
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 15 16
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=15:16
+BEGIN 15 types=1,1,1
+DONE 15 cnodes=930 geom=18 cap=103 arc=459 leaves=0 gnodes=0 activations=981 near_splits=163
+EXHAUSTED range=15:16
+real 0.20
+user 0.20
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 16 17
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=16:17
+BEGIN 16 types=1,1,2
+DONE 16 cnodes=191 geom=16 cap=23 arc=88 leaves=0 gnodes=0 activations=195 near_splits=17
+EXHAUSTED range=16:17
+real 0.18
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 17 18
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=17:18
+BEGIN 17 types=1,1,3
+DONE 17 cnodes=430 geom=1 cap=88 arc=199 leaves=0 gnodes=0 activations=415 near_splits=36
+EXHAUSTED range=17:18
+real 0.18
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 18 19
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=18:19
+BEGIN 18 types=1,1,7
+DONE 18 cnodes=1032 geom=231 cap=86 arc=474 leaves=0 gnodes=0 activations=33 near_splits=0
+EXHAUSTED range=18:19
+real 0.32
+user 0.31
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 19 20
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=19:20
+BEGIN 19 types=1,2,2
+DONE 19 cnodes=222 geom=28 cap=68 arc=65 leaves=0 gnodes=0 activations=21 near_splits=0
+EXHAUSTED range=19:20
+real 0.19
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 20 21
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=20:21
+BEGIN 20 types=1,2,3
+DONE 20 cnodes=192 geom=0 cap=43 arc=103 leaves=0 gnodes=0 activations=47 near_splits=0
+EXHAUSTED range=20:21
+real 0.18
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 21 22
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=21:22
+BEGIN 21 types=1,2,7
+DONE 21 cnodes=381 geom=66 cap=10 arc=215 leaves=0 gnodes=0 activations=12 near_splits=0
+EXHAUSTED range=21:22
+real 0.23
+user 0.23
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 22 23
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=22:23
+BEGIN 22 types=1,3,3
+DONE 22 cnodes=436 geom=0 cap=116 arc=201 leaves=0 gnodes=0 activations=157 near_splits=0
+EXHAUSTED range=22:23
+real 0.17
+user 0.17
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 23 24
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=23:24
+BEGIN 23 types=1,3,7
+DONE 23 cnodes=311 geom=56 cap=12 arc=175 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=23:24
+real 0.20
+user 0.20
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 24 25
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=24:25
+BEGIN 24 types=1,7,7
+DONE 24 cnodes=815 geom=0 cap=4 arc=448 leaves=0 gnodes=0 activations=15 near_splits=0
+EXHAUSTED range=24:25
+real 0.53
+user 0.53
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 25 26
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=25:26
+BEGIN 25 types=2,2,2
+DONE 25 cnodes=463 geom=20 cap=188 arc=142 leaves=0 gnodes=0 activations=17 near_splits=0
+EXHAUSTED range=25:26
+real 0.18
+user 0.18
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 26 27
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=26:27
+BEGIN 26 types=2,2,3
+DONE 26 cnodes=312 geom=0 cap=90 arc=139 leaves=0 gnodes=0 activations=103 near_splits=0
+EXHAUSTED range=26:27
+real 0.18
+user 0.16
+sys 0.01
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 27 28
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=27:28
+BEGIN 27 types=2,2,7
+DONE 27 cnodes=522 geom=30 cap=78 arc=300 leaves=0 gnodes=0 activations=27 near_splits=0
+EXHAUSTED range=27:28
+real 0.23
+user 0.22
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 28 29
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=28:29
+BEGIN 28 types=2,3,3
+DONE 28 cnodes=277 geom=2 cap=90 arc=114 leaves=0 gnodes=0 activations=33 near_splits=0
+EXHAUSTED range=28:29
+real 0.17
+user 0.17
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 29 30
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=29:30
+BEGIN 29 types=2,3,7
+DONE 29 cnodes=213 geom=6 cap=38 arc=117 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=29:30
+real 0.22
+user 0.21
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 30 31
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=30:31
+BEGIN 30 types=2,7,7
+DONE 30 cnodes=170 geom=0 cap=0 arc=128 leaves=0 gnodes=0 activations=15 near_splits=0
+EXHAUSTED range=30:31
+real 0.30
+user 0.29
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 31 32
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=31:32
+BEGIN 31 types=3,3,3
+DONE 31 cnodes=411 geom=0 cap=184 arc=117 leaves=0 gnodes=0 activations=3 near_splits=0
+EXHAUSTED range=31:32
+real 0.19
+user 0.19
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 32 33
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=32:33
+BEGIN 32 types=3,3,7
+DONE 32 cnodes=145 geom=3 cap=18 arc=80 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=32:33
+real 0.21
+user 0.21
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 33 34
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=33:34
+BEGIN 33 types=3,7,7
+DONE 33 cnodes=142 geom=0 cap=0 arc=107 leaves=0 gnodes=0 activations=15 near_splits=0
+EXHAUSTED range=33:34
+real 0.28
+user 0.28
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8 7 91 34 35
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=34:35
+BEGIN 34 types=7,7,7
+DONE 34 cnodes=6535 geom=0 cap=1 arc=4754 leaves=0 gnodes=0 activations=21 near_splits=0
+EXHAUSTED range=34:35
+real 13.23
+user 13.19
+sys 0.01
+exit=0
+Oracle test compilation and runs:
+COMMAND /usr/bin/time -p /tmp/c8test 3
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+independent planar sets match: n=3 full=2 near=28
+oracle comparisons: 320 residual instances each for finish and search; positive=281 negative=39
+real 0.03
+user 0.03
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8test 4
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+independent planar sets match: n=4 full=11 near=204
+oracle comparisons: 320 residual instances each for finish and search; positive=285 negative=35
+real 0.05
+user 0.05
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p /tmp/c8test 7
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+independent planar sets match: n=7 full=132 near=15532
+real 1.36
+user 1.36
+sys 0.00
+exit=0
