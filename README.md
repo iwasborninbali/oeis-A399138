@@ -4,8 +4,8 @@
 **OEIS status** (lab registry, 28 Nov 2026):
 
 - [A399138](https://oeis.org/A399138), no three collinear in the n X n X n grid: a(1..6): **approved** (2026-11-13: gap found: upper-bound proofs for n = 5, 6 not retained). Certificate: partial.
-- [A399138](https://oeis.org/A399138), delete our false comment on layer profiles; witness file n = 1..11 (a(9) >= 116, a(10) >= 138, a(11) >= 164): **proposed** (2026-11-13: submitted: false layer-profile comment deleted; witness file a399138_1.txt (n = 1..11); repository link). Certificate: complete.
-- [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 94 by our own runs: **candidate** (2026-11-29: guide's own runs with checked proofs: no 98-, 97-, 96-, 95-point set; task for a ChatGPT agent issued). Certificate: none.
+- [A399138](https://oeis.org/A399138), delete our false comment on layer profiles; witness file n = 1..11 (a(9) >= 116, a(10) >= 138, a(11) >= 164): **approved** (2026-11-28: approved: the live entry (revision #43 of 18 Nov 2026) has the witness file and no layer-profile comment; no open draft (seen 28 Nov 2026)). Certificate: complete.
+- [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 94 by our own runs: **verified** (2026-11-28: certificate complete: no 98-, 97-, 96-, 95-point set by the guide's SAT runs with checked proofs and by a ChatGPT agent's independent exhaustive search; reply sent to Edd Withers). Certificate: complete.
 
 Rules and the full registry: [athanor-oeis](https://github.com/iwasborninbali/athanor-oeis/blob/main/REGISTRY.md).
 <!-- oeis-status:end -->
