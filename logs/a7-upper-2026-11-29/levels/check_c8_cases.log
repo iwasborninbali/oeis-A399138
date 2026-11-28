@@ -1,0 +1,4 @@
+n=3 K=16: 2 admissible sets of exactly 16 points (brute force); 4 of 4 cases agree with c8: 000:set 001:none 011:none 111:none
+n=3 K=15: 88 admissible sets of exactly 15 points (brute force); 10 of 10 cases agree with c8: 000:set 001:none 003:set 011:none 013:none 033:set 111:none 113:none 133:none 333:none
+n=4 K=28: 14 admissible sets of exactly 28 points (all models of encode_card.py); 10 of 10 cases agree with c8: 000:set 001:none 004:none 011:none 014:none 044:none 111:none 114:none 144:none 444:none
+CONTROL PASSED

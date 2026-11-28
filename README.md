@@ -20,10 +20,10 @@ The witnesses also give a(7) ≥ 73, a(8) ≥ 94, a(9) ≥ 116, a(10) ≥ 138 an
 
 ## Upper bound for a(7)
 
-73 <= a(7) <= 91. The elementary bound is 2 n^2 = 98. **Edd Withers** showed in November 2026 that no 98-point set exists
+73 <= a(7) <= 90. The elementary bound is 2 n^2 = 98. **Edd Withers** showed in November 2026 that no 98-point set exists
 (a(7) <= 97): a 98-point set would need exactly two points on every axis-parallel line, and the resulting SAT instance is
 unsatisfiable ([his package](https://github.com/elder-plinius/V3R1T4S/pull/1207)). We checked that with our own encoder
-and proof, and extended it in two steps (29 Nov 2026):
+and proof, and extended it in three steps (29 Nov 2026):
 
 - With a size constraint in place of "exactly two", sets of 97, 96 and 95 points are impossible as well, each with a DRAT
   proof accepted by drat-trim (`tools/a7_upper/encode_card.py`).
@@ -31,9 +31,14 @@ and proof, and extended it in two steps (29 Nov 2026):
   most 14, and the seven planes of one direction share the D missing points). With this added to the formula, sets of
   94 and 93 points are impossible (one proof each), and so are sets of 92 points (343 cases, one per choice of a full
   plane in each direction, 343 proofs); `tools/a7_upper/encode_card_planes.py`.
+- For 91 points no full plane is guaranteed, but a direction without one has exactly 13 points in each of its seven
+  planes. With the planes of 14 and of at least 13 points counted in the formula, 91 points are impossible: 511 cases
+  with a full plane somewhere and 343 sub-cases of the case without any, 854 proofs;
+  `tools/a7_upper/encode_card_levels.py`.
 
 A ChatGPT agent confirmed every case independently with its own programs and without a SAT solver: an exhaustive search
-over the 132 fourteen-point planar solutions placed on the full planes, with an exact completion search for 92 points
+over the 132 fourteen-point planar solutions placed on the full planes, with an exact completion search for 92 points,
+and for 91 points a search that also uses the 15532 thirteen-point planar solutions
 (`verification/chatgpt/2026-11-29-a7-upper*/`). Details, hashes and what is not covered: [CERTIFICATE.md](CERTIFICATE.md).
 
 ```sh
@@ -41,6 +46,7 @@ python3 tools/a7_upper/encode_card_planes.py 7 93 c_7_93.cnf    # "a 93-point se
 cadical c_7_93.cnf k93.drat                                     # s UNSATISFIABLE (about 3 minutes on one core)
 drat-trim c_7_93.cnf k93.drat                                   # s VERIFIED
 python3 tools/a7_upper/encode_card_planes.py 7 92 c.cnf 3 3,0,6 # one of the 343 cases for 92 points: under a second
+python3 tools/a7_upper/encode_card_levels.py 7 91 c.cnf 2 3,-,0 # one of the 511 + 343 cases for 91 points: seconds
 ```
 
 ## Correction to a comment in the entry

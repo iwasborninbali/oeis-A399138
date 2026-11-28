@@ -1,0 +1,2 @@
+2026-11-28T18:56:31Z n=7 K=91 (encode_card_levels.py, cases-91-with-a-full-plane.txt): 511 cases, 511 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 0 other; wall 912 s; slowest: case -,5,- : s UNSATISFIABLE in 54.4 s ; drat-trim: s VERIFI
+2026-11-28T19:23:30Z n=7 K=91 (encode_card_levels.py, cases-91-no-full-plane.txt): 343 cases, 343 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 0 other; wall 2449 s; slowest: case -,-,- 2:0:6,2:1:6,2:2:6 : s UNSATISFIABLE in 0.0 s ; dr

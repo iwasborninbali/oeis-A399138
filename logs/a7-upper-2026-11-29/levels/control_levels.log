@@ -1,0 +1,7 @@
+n=3 K=16 J=2: reference 2 sets (2 of exactly 16 points); A models without a case equal; B 16 true cases hold; C 0 true sub-cases hold (0 sets with no full plane in direction 0); D 64 cases have no model outside the reference
+n=3 K=15 J=2: reference 90 sets (88 of exactly 15 points); A models without a case equal; B 112 true cases hold; C 24 true sub-cases hold (24 sets with no full plane in direction 0); D 64 cases have no model outside the reference
+n=3 K=14 J=2: reference 3208 sets (3118 of exactly 14 points); A models without a case equal; B 3196 true cases hold; C 0 true sub-cases hold (0 sets with no full plane in direction 0); D 64 cases have no model outside the reference
+n=3 K=15 J=3: reference 90 sets (88 of exactly 15 points); A models without a case equal; B 112 true cases hold; C 24 true sub-cases hold (24 sets with no full plane in direction 0); D 64 cases have no model outside the reference
+n=4: the plain encoder has 14 models at K=28, all of 28 points
+n=4 K=28 J=2: reference 14 sets (14 of exactly 28 points); A models without a case equal; B 112 true cases hold; C 0 true sub-cases hold (0 sets with no full plane in direction 0); D 125 cases have no model outside the reference
+CONTROL PASSED

@@ -14,8 +14,8 @@ OEIS term, shifted-term and keyword searches were not completed; no broad recent
   https://github.com/elder-plinius/V3R1T4S/pull/1207, opened 20 Nov 2026 (a CNF of 343 variables and 17456 clauses with a
   DRAT proof). He wrote to Aleksei Kudriashov on 25 Nov 2026. This is, as far as we know, the first bound below 98, and it
   is his. We read his package and checked the claim with our own programs (see `CERTIFICATE.md`).
-- Ours: no set of 97, 96, 95, 94, 93 or 92 points, hence a(7) <= 91 (29 Nov 2026): by extending his counting idea with a
-  size constraint and, from 94 points down, with the count of full coordinate planes; and independently by a ChatGPT
+- Ours: no set of 97, 96, 95, 94, 93, 92 or 91 points, hence a(7) <= 90 (29 Nov 2026): by extending his counting idea with a
+  size constraint and, from 94 points down, with the count of full and nearly full coordinate planes; and independently by a ChatGPT
   agent's exhaustive search over full coordinate planes.
 - Searches on 29 Nov 2026: a web search for "no-three-in-line three-dimensional 7x7x7 grid upper bound a(7) A399138"
   returned the entry's own sources only (MathWorld's page, arXiv:2609.25133, Por and Wood 2007); none states a bound for

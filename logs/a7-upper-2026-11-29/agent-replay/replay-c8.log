@@ -1,0 +1,242 @@
+Python 3.12.3
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+time (GNU Time) UNKNOWN
+6
+COMMAND g++ -O3 -std=c++17 -Wall -Wextra c8.cpp -o $bin/c8
+COMMAND g++ -O3 -std=c++17 -Wall -Wextra test.cpp -o $bin/test
+COMMAND /usr/bin/time -p $bin/c8 3 15 0 -1
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=0:10
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+checked witness n=3 K=15: 15 distinct points, no collinear triple
+COMMAND /usr/bin/time -p $bin/c8 3 16 0 -1
+n=3 K=16 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=4 range=0:4
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+checked witness n=3 K=16: 16 distinct points, no collinear triple
+COMMAND /usr/bin/time -p $bin/c8 3 17 0 -1
+n=3 K=17 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=3
+cases=4 range=0:4
+BEGIN 0 types=0,0,0
+DONE 0 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=9 near_splits=0
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=2 geom=0 cap=0 arc=2 leaves=0 gnodes=0 activations=18 near_splits=0
+BEGIN 2 types=0,1,1
+DONE 2 cnodes=3 geom=0 cap=0 arc=3 leaves=0 gnodes=0 activations=27 near_splits=0
+BEGIN 3 types=1,1,1
+DONE 3 cnodes=6 geom=0 cap=0 arc=5 leaves=0 gnodes=0 activations=36 near_splits=0
+EXHAUSTED range=0:4
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p $bin/c8 4 28 0 -1
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+cases=10 range=0:10
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,2 0,1,3 0,2,0 0,2,1 0,3,2 0,3,3 1,0,2 1,0,3 1,1,3 1,2,0 1,3,0 1,3,1 2,0,0 2,0,1 2,1,0 2,2,3 2,3,2 2,3,3 3,0,2 3,0,3 3,1,0 3,1,1 3,2,2 3,2,3 3,3,0 3,3,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+checked witness n=4 K=28: 28 distinct points, no collinear triple
+COMMAND /usr/bin/time -p $bin/c8 4 29 0 -1
+n=4 K=29 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=3
+cases=4 range=0:4
+BEGIN 0 types=0,0,0
+DONE 0 cnodes=35 geom=2 cap=24 arc=13 leaves=1 gnodes=29 activations=73 near_splits=0
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=49 geom=2 cap=30 arc=18 leaves=1 gnodes=29 activations=78 near_splits=0
+BEGIN 2 types=0,1,1
+DONE 2 cnodes=63 geom=6 cap=31 arc=24 leaves=1 gnodes=29 activations=81 near_splits=0
+BEGIN 3 types=1,1,1
+DONE 3 cnodes=81 geom=9 cap=36 arc=29 leaves=1 gnodes=29 activations=99 near_splits=0
+EXHAUSTED range=0:4
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p $bin/test 3
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+independent planar sets match: n=3 full=2 near=28
+oracle comparisons: 320 residual instances each for finish and search; positive=281 negative=39
+real 0.05
+user 0.04
+sys 0.00
+COMMAND /usr/bin/time -p $bin/test 4
+n=4 K=28 full=11 near1=204 planar_nodes=592 triples=376 guaranteed_near=2
+independent planar sets match: n=4 full=11 near=204
+oracle comparisons: 320 residual instances each for finish and search; positive=285 negative=35
+real 0.09
+user 0.09
+sys 0.00
+COMMAND /usr/bin/time -p $bin/test 7
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+independent planar sets match: n=7 full=132 near=15532
+real 3.40
+user 3.39
+sys 0.01
+COMMAND $bin/c8 3 15 0 1
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=0:1
+BEGIN 0 types=0,0,0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+exit=2
+checked witness n=3 K=15: 15 distinct points, no collinear triple
+COMMAND $bin/c8 3 15 1 2
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=1:2
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=3 near_splits=0
+EXHAUSTED range=1:2
+exit=0
+COMMAND $bin/c8 3 15 2 3
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=2:3
+BEGIN 2 types=0,0,3
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,1 2,0,1 2,0,2 2,1,0 2,1,1 2,2,2
+SAT case=2
+exit=2
+checked witness n=3 K=15: 15 distinct points, no collinear triple
+COMMAND $bin/c8 3 15 3 4
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=3:4
+BEGIN 3 types=0,1,1
+DONE 3 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=3 near_splits=0
+EXHAUSTED range=3:4
+exit=0
+COMMAND $bin/c8 3 15 4 5
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=4:5
+BEGIN 4 types=0,1,3
+DONE 4 cnodes=1 geom=0 cap=0 arc=1 leaves=0 gnodes=0 activations=5 near_splits=0
+EXHAUSTED range=4:5
+exit=0
+COMMAND $bin/c8 3 15 5 6
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=5:6
+BEGIN 5 types=0,3,3
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,1 1,0,2 1,1,0 1,2,0 1,2,2 2,0,0 2,1,1 2,1,2 2,2,1
+SAT case=5
+exit=2
+checked witness n=3 K=15: 15 distinct points, no collinear triple
+COMMAND $bin/c8 3 15 6 7
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=6:7
+BEGIN 6 types=1,1,1
+DONE 6 cnodes=15 geom=0 cap=84 arc=0 leaves=8 gnodes=160 activations=3 near_splits=0
+EXHAUSTED range=6:7
+exit=0
+COMMAND $bin/c8 3 15 7 8
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=7:8
+BEGIN 7 types=1,1,3
+DONE 7 cnodes=7 geom=0 cap=4 arc=0 leaves=0 gnodes=0 activations=5 near_splits=0
+EXHAUSTED range=7:8
+exit=0
+COMMAND $bin/c8 3 15 8 9
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=8:9
+BEGIN 8 types=1,3,3
+DONE 8 cnodes=11 geom=0 cap=4 arc=4 leaves=0 gnodes=0 activations=11 near_splits=0
+EXHAUSTED range=8:9
+exit=0
+COMMAND $bin/c8 3 15 9 10
+n=3 K=15 full=2 near1=28 planar_nodes=64 triples=49 guaranteed_near=2
+cases=10 range=9:10
+BEGIN 9 types=3,3,3
+DONE 9 cnodes=39 geom=0 cap=6 arc=22 leaves=0 gnodes=0 activations=9 near_splits=0
+EXHAUSTED range=9:10
+exit=0
+COMMAND /usr/bin/time -p $bin/c8 7 91 0 -1
+n=7 K=91 full=132 near1=15532 planar_nodes=505367 triples=16427 guaranteed_near=4
+cases=35 range=0:35
+BEGIN 0 types=0,0,0
+DONE 0 cnodes=6775 geom=14 cap=1004 arc=3007 leaves=0 gnodes=0 activations=8199 near_splits=1852
+BEGIN 1 types=0,0,1
+DONE 1 cnodes=8386 geom=29 cap=1156 arc=3822 leaves=0 gnodes=0 activations=10530 near_splits=2252
+BEGIN 2 types=0,0,2
+DONE 2 cnodes=8530 geom=41 cap=1180 arc=3887 leaves=0 gnodes=0 activations=10606 near_splits=2261
+BEGIN 3 types=0,0,3
+DONE 3 cnodes=8570 geom=41 cap=1196 arc=3899 leaves=0 gnodes=0 activations=10653 near_splits=2261
+BEGIN 4 types=0,0,7
+DONE 4 cnodes=9627 geom=119 cap=1250 arc=4549 leaves=0 gnodes=0 activations=10662 near_splits=2261
+BEGIN 5 types=0,1,1
+DONE 5 cnodes=10127 geom=131 cap=1323 arc=4769 leaves=0 gnodes=0 activations=11106 near_splits=2381
+BEGIN 6 types=0,1,2
+DONE 6 cnodes=10225 geom=137 cap=1360 arc=4795 leaves=0 gnodes=0 activations=11164 near_splits=2382
+BEGIN 7 types=0,1,3
+DONE 7 cnodes=10515 geom=139 cap=1429 arc=4930 leaves=0 gnodes=0 activations=11419 near_splits=2404
+BEGIN 8 types=0,1,7
+DONE 8 cnodes=11166 geom=285 cap=1460 arc=5243 leaves=0 gnodes=0 activations=11442 near_splits=2404
+BEGIN 9 types=0,2,2
+DONE 9 cnodes=11294 geom=285 cap=1528 arc=5273 leaves=0 gnodes=0 activations=11454 near_splits=2404
+BEGIN 10 types=0,2,3
+DONE 10 cnodes=11413 geom=285 cap=1566 arc=5326 leaves=0 gnodes=0 activations=11485 near_splits=2404
+BEGIN 11 types=0,2,7
+DONE 11 cnodes=11637 geom=292 cap=1576 arc=5481 leaves=0 gnodes=0 activations=11494 near_splits=2404
+BEGIN 12 types=0,3,3
+DONE 12 cnodes=11672 geom=292 cap=1592 arc=5493 leaves=0 gnodes=0 activations=11497 near_splits=2404
+BEGIN 13 types=0,3,7
+DONE 13 cnodes=11851 geom=292 cap=1629 arc=5594 leaves=0 gnodes=0 activations=11506 near_splits=2404
+BEGIN 14 types=0,7,7
+DONE 14 cnodes=12050 geom=292 cap=1629 arc=5738 leaves=0 gnodes=0 activations=11521 near_splits=2404
+BEGIN 15 types=1,1,1
+DONE 15 cnodes=12980 geom=310 cap=1732 arc=6197 leaves=0 gnodes=0 activations=12502 near_splits=2567
+BEGIN 16 types=1,1,2
+DONE 16 cnodes=13171 geom=326 cap=1755 arc=6285 leaves=0 gnodes=0 activations=12697 near_splits=2584
+BEGIN 17 types=1,1,3
+DONE 17 cnodes=13601 geom=327 cap=1843 arc=6484 leaves=0 gnodes=0 activations=13112 near_splits=2620
+BEGIN 18 types=1,1,7
+DONE 18 cnodes=14633 geom=558 cap=1929 arc=6958 leaves=0 gnodes=0 activations=13145 near_splits=2620
+BEGIN 19 types=1,2,2
+DONE 19 cnodes=14855 geom=586 cap=1997 arc=7023 leaves=0 gnodes=0 activations=13166 near_splits=2620
+BEGIN 20 types=1,2,3
+DONE 20 cnodes=15047 geom=586 cap=2040 arc=7126 leaves=0 gnodes=0 activations=13213 near_splits=2620
+BEGIN 21 types=1,2,7
+DONE 21 cnodes=15428 geom=652 cap=2050 arc=7341 leaves=0 gnodes=0 activations=13225 near_splits=2620
+BEGIN 22 types=1,3,3
+DONE 22 cnodes=15864 geom=652 cap=2166 arc=7542 leaves=0 gnodes=0 activations=13382 near_splits=2620
+BEGIN 23 types=1,3,7
+DONE 23 cnodes=16175 geom=708 cap=2178 arc=7717 leaves=0 gnodes=0 activations=13391 near_splits=2620
+BEGIN 24 types=1,7,7
+DONE 24 cnodes=16990 geom=708 cap=2182 arc=8165 leaves=0 gnodes=0 activations=13406 near_splits=2620
+BEGIN 25 types=2,2,2
+DONE 25 cnodes=17453 geom=728 cap=2370 arc=8307 leaves=0 gnodes=0 activations=13423 near_splits=2620
+BEGIN 26 types=2,2,3
+DONE 26 cnodes=17765 geom=728 cap=2460 arc=8446 leaves=0 gnodes=0 activations=13526 near_splits=2620
+BEGIN 27 types=2,2,7
+DONE 27 cnodes=18287 geom=758 cap=2538 arc=8746 leaves=0 gnodes=0 activations=13553 near_splits=2620
+BEGIN 28 types=2,3,3
+DONE 28 cnodes=18564 geom=760 cap=2628 arc=8860 leaves=0 gnodes=0 activations=13586 near_splits=2620
+BEGIN 29 types=2,3,7
+DONE 29 cnodes=18777 geom=766 cap=2666 arc=8977 leaves=0 gnodes=0 activations=13595 near_splits=2620
+BEGIN 30 types=2,7,7
+DONE 30 cnodes=18947 geom=766 cap=2666 arc=9105 leaves=0 gnodes=0 activations=13610 near_splits=2620
+BEGIN 31 types=3,3,3
+DONE 31 cnodes=19358 geom=766 cap=2850 arc=9222 leaves=0 gnodes=0 activations=13613 near_splits=2620
+BEGIN 32 types=3,3,7
+DONE 32 cnodes=19503 geom=769 cap=2868 arc=9302 leaves=0 gnodes=0 activations=13622 near_splits=2620
+BEGIN 33 types=3,7,7
+DONE 33 cnodes=19645 geom=769 cap=2868 arc=9409 leaves=0 gnodes=0 activations=13637 near_splits=2620
+BEGIN 34 types=7,7,7
+DONE 34 cnodes=26180 geom=769 cap=2869 arc=14163 leaves=0 gnodes=0 activations=13658 near_splits=2620
+EXHAUSTED range=0:35
+real 21.38
+user 21.19
+sys 0.17
+exit=0

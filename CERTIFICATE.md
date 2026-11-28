@@ -56,9 +56,9 @@ partial — The evidence and replay leave the gaps above, and the Guide's indepe
 
 - No 98-point subset of the 7 x 7 x 7 grid is free of collinear triples; hence a(7) <= 97. First obtained by Edd Withers
   (pull request https://github.com/elder-plinius/V3R1T4S/pull/1207, 20 Nov 2026; reported to us by e-mail on 25 Nov 2026).
-- No such subset with 97, 96, 95, 94, 93 or 92 points either; hence **a(7) <= 91**. Ours, 29 Nov 2026.
+- No such subset with 97, 96, 95, 94, 93, 92 or 91 points either; hence **a(7) <= 90**. Ours, 29 Nov 2026.
 
-## The plane lemma (used below for 94, 93 and 92 points)
+## The plane lemma (used below for 94 points and fewer)
 
 Let S be a set of 98 - D points of the 7 x 7 x 7 grid with no three collinear. A coordinate plane (x = v, y = v or
 z = v) is the union of 7 parallel grid lines, each with at most 2 points of S, so it holds at most 14 points; call
@@ -67,6 +67,13 @@ Hence in each of the three directions at least 7 - D planes have deficit 0 ("ful
 its 14 axis-parallel lines (7 in either in-plane direction) holds exactly 2 points of S, and its points form one of the
 132 fourteen-point solutions of the planar no-three-in-line problem on the 7 x 7 grid.
 
+For 91 points (D = 7) the lemma guarantees no full plane, and two more consequences of the same count are used. (a) A
+plane with deficit at most j has, in either in-plane direction, at most j "missing" points on its 7 lines counted
+against two per line; and the planes of one direction with deficit at least 2 number at most D / 2. (b) If a direction
+has no full plane and D = 7, its seven deficits are positive and add up to 7, so each is exactly 1: every plane of that
+direction holds exactly 13 points, and inside it, for either in-plane direction, exactly one of the 7 lines holds fewer
+than two points. A 13-point plane is one of the 15532 thirteen-point planar solutions.
+
 ## Evidence
 
 | What | Repository path | Author and date | Coverage | Result | Independence / shared code or data |
@@ -74,6 +81,7 @@ its 14 axis-parallel lines (7 in either in-plane direction) holds exactly 2 poin
 | Producer A: SAT formulation with a size constraint, solved with a DRAT proof, proof checked | `tools/a7_upper/encode_card.py`, `run_k.sh`, `check_proofs.sh`; logs in `logs/a7-upper-2026-11-29/` | the lab's guide (Claude), 29 Nov 2026 | K = 98, 97, 96, 95 points at n = 7 | UNSATISFIABLE each (CaDiCaL 1.7.3); each proof `s VERIFIED` by drat-trim. K = 94: UNSATISFIABLE after 5768 s, no proof kept from that run | Written from the definition; shares nothing with Withers's package or with the agent's programs; does not use the plane lemma |
 | The 98-point case in Withers's own formulation | `tools/a7_upper/encode_ceiling.py` | the lab's guide, 28 Nov 2026 | K = 98 | The guide's CNF and Withers's `ceiling98.cnf` are the same set of 17456 clauses; UNSATISFIABLE by CaDiCaL and by MiniSat; the guide's DRAT proof is accepted by drat-trim against Withers's file | Withers's package was read, none of its code was run |
 | Producer B: the same SAT formulation plus the plane lemma as clauses, DRAT proofs checked | `tools/a7_upper/encode_card_planes.py`, `check_planes.sh`, `run_cases.sh`, `control_n3.py`; logs in `logs/a7-upper-2026-11-29/planes/` | the lab's guide, 29 Nov 2026 | K = 95, 94, 93 as one formula each; K = 92 as 343 cases | UNSATISFIABLE each; every proof `s VERIFIED` by drat-trim (3 + 343 proofs) | The guide's own; uses the plane lemma; shares nothing with the agent's programs |
+| Producer C: the SAT formulation with plane levels ("plane full", "plane has at least 13 points") and their count per direction, by cases, DRAT proofs checked | `tools/a7_upper/encode_card_levels.py`, `run_cases.sh`, `control_levels.py`; logs in `logs/a7-upper-2026-11-29/levels/` | the lab's guide, 29 Nov 2026 | K = 91 as 511 + 343 cases | UNSATISFIABLE each; every proof `s VERIFIED` by drat-trim (854 proofs) | The guide's own; uses the plane count in the form (a), (b); no symmetry argument; shares nothing with the agent's programs |
 | Independent check 1: exhaustive "full planes" search, no SAT solver | `verification/chatgpt/2026-11-29-a7-upper/result/` (`planar.cpp`, `fullplanes.cpp`, `small.cpp`, `recount.py`, `REPORT.md`, logs) | a ChatGPT agent, thread `verify-a399138-a7-upper`, 29 Nov 2026 (task: `verification/chatgpt/2026-11-29-a7-upper/TASK.md`) | K = 98, 97, 96, 95 | EXHAUSTED for D = 0, 1, 2, 3 (1, 343, 9261, 42875 selections of planes) | Own program from the definition; the archive it received did not contain the guide's encoders; a different method; uses the plane lemma |
 | Independent check 2: full planes, then the union of the chosen planes tested for collinear triples | `verification/chatgpt/2026-11-29-a7-upper-c5/result/` (`c5.cpp`, `planar.cpp`, `run.sh`, `REPORT.md`, logs) | the same agent and thread, 29 Nov 2026 (pull request 2) | K = 94 | EXHAUSTED: 42875 selections of three planes per direction; 768 compatible assignments of planar solutions; the union of the nine planes contains a collinear triple in all 768 | As above |
 | Independent check 3: the same program for fewer full planes, with an exact completion search; test of that search | `verification/chatgpt/2026-11-29-a7-upper-c6c7/result/` (`c5.cpp` unchanged, `completion_test.cpp`, `positive5.cpp`, `check_witness.py`, `run.sh`, `REPORT.md`, logs) | the same agent and thread, 29 Nov 2026 (pull request 3); K = 93 and 92 were first run by the guide with the agent's unchanged program, then rerun by the agent | K = 93, 92 | K = 93: EXHAUSTED, 9261 selections of two planes per direction, 146124 compatible assignments, a collinear triple in every union. K = 92: EXHAUSTED, 343 selections of one plane per direction; partial assignments whose forced points contain a collinear triple or cannot reach 92 points are cut; the 158120 complete assignments that remain are each closed by the exact search for the remaining points (3856020 search nodes) | As above |
@@ -86,12 +94,36 @@ by the lemma. So an unsatisfiable formula means no such S. For K = 92 (D = 6) th
 the clause "f for x = 0, or ..., or f for x = 6"; it is therefore unsatisfiable exactly when each of the 7^3 = 343
 formulas with three such auxiliaries set true (one per direction) is, and those are what was solved.
 
+Why producer C proves its claim. `encode_card_levels.py` writes the clauses of producer A and adds, for each plane P,
+auxiliaries t0_P ("deficit 0") and t1_P ("deficit at most 1") with t0_P -> t1_P and t_j -> "among the 14 line
+auxiliaries of P in one in-plane direction, no j + 1 are false" (both directions); and for each direction "at most D of
+its 14 auxiliaries t are false" (a plane contributes min(2, deficit) false ones, at most its deficit). A set of exactly
+91 points with no three collinear, with every auxiliary set to the truth of its meaning, satisfies all of this by (a).
+Cases: for each direction either t0 is true for the plane number v (7 choices) or t0 is false for all seven planes;
+these 8 choices cover every assignment, so 8^3 = 512 cases cover every model. In a case with "no full plane" for a
+direction the clauses of (b) are added for that direction: they are true of the model built from a 91-point set,
+which is all the argument needs. 511 cases have a full plane somewhere and were solved directly. The remaining case (no
+full plane in any direction) contains, by (b), for each of the planes x = 0, 1, 2 the clause "one of the 7 lines of
+direction z in this plane has fewer than two points"; the 7^3 = 343 sub-cases name that line in each of the three
+planes and cover the case.
+
 Why the agent's search proves its claims. By the lemma a set of 98 - D points has at least 7 - D full planes in each
 direction; the search tries every choice of 7 - D planes per direction and every assignment of the 132 planar solutions
 to them such that perpendicular planes agree on their common line. For D <= 3 no assignment exists. For D = 4 and 5 every
 assignment places three collinear points already inside the chosen planes, which S would contain. For D = 6 each
 assignment fixes S on three planes; the program then decides exactly, by include/exclude branching over the remaining
 points with the bound "at most two per axis-parallel line", whether 92 points can be reached, and never can.
+
+For 91 points the agent's program `c8.cpp` takes, for each direction, either a full plane as an anchor or the case
+"every plane of this direction holds exactly 13 points"; a reflection of the grid brings an anchor to index 0..3 and a
+permutation of the axes sorts the three choices, which leaves 35 cases. In a case it keeps required points, excluded
+points and an interval for the number of points of every plane; the intervals are tightened from "the seven planes of
+a direction hold 91 points together"; a plane that must hold at least 13 points gets the list of the 132 + 15532
+planar solutions as its domain, filtered by the required and excluded points and by agreement with perpendicular
+planes on common lines; it branches on a pattern, on a single point, or on "this plane holds at least 13 points / at
+most 12". Every case ends with all branches refuted.
+
+| Independent check 4: planes with 14 or 13 points, propagation of plane occupancy bounds, exact completion where needed | `verification/chatgpt/2026-11-29-a7-upper-c8/result/` (`c8.cpp`, `test.cpp`, `check_witness.py`, `run.sh`, `REPORT.md`, logs) | the same agent and thread, 29 Nov 2026 (pull request 4) | K = 91 | EXHAUSTED: 35 cases (after reflections and permutations of the axes), 26180 search nodes; no branch reaches the completion search | Own program, a different method. Its branch started from our main at 906d95f, which held producer B but not producer C; its report states that it looked at the changed file names only. Asked without being told the guide's method or partial outcome for 91 points |
 
 ## Replay
 
@@ -128,6 +160,12 @@ Executed on 28-29 Nov 2026 (UTC 28 Nov) on the lab's server (6 cores, 12 GB, Ubu
   (`planes/cases-92.log`, one line per case with the CNF's SHA-256, and `planes/summary.log`): 343 cases, 343
   UNSATISFIABLE with `s VERIFIED`; solver time 124 s in total, at most 1.2 s per case; proofs 255 MB in total, removed
   after the check.
+- Producer C, K = 91: `ENC=encode_card_levels.py ARG4=2 tools/a7_upper/run_cases.sh 91 CASES 2` with the case lists
+  `levels/cases-91-with-a-full-plane.txt` (511 lines) and `levels/cases-91-no-full-plane.txt` (343 lines, run with
+  `TAG=sub`). Each case: encode, `cadical` with a proof, `drat-trim`. Results, one line per case with the CNF's SHA-256
+  (`levels/cases-91-full.log`, `levels/cases-91-sub.log`, `levels/summary.log`): 511 + 343 cases, all UNSATISFIABLE
+  with `s VERIFIED`. Solver time 630 s (at most 54.4 s per case) and 2229 s (at most 36.5 s); proofs
+  876 MB and 2993 MB, removed after the check. The case with no full plane, as one formula, gave no answer in 200 s.
 - Calibration of producer A on known values: n = 3: 16 points SATISFIABLE (model checked from the definition by
   `check_model.py`), 17 UNSATISFIABLE; n = 4: 28 SATISFIABLE (checked), 29 UNSATISFIABLE; n = 5: 40 SATISFIABLE (checked).
 - Calibration of producer B: the same five runs with the same answers; and `control_n3.py` (`planes/control_n3.log`):
@@ -135,6 +173,14 @@ Executed on 28-29 Nov 2026 (UTC 28 Nov) on the lab's server (6 cores, 12 GB, Ubu
   has exactly these 2 models on the point variables, and with each of the 27 cases exactly those of the 2 sets in
   which the three named planes are full. The lemma's clauses are active only above 2 n^2 - n points, which known
   solutions reach only at n = 2 and n = 3.
+- Calibration of producer C (`control_levels.py`, `levels/control_levels.log`): n = 3 with K = 16, 15, 14 against
+  brute force (2, 90 and 3208 sets of at least K points), n = 4 with K = 28 against all 14 models of producer A:
+  without a case the models on the point variables are exactly the reference sets; every set of exactly K points is a
+  model of every case that is true of it; no case has a model outside the reference; and for the 24 sets of 15 points at
+  n = 3 without a full plane in the first direction, the sub-case that names the true deficient lines holds. The
+  clauses of (b) are active only when D = n, which among these controls is n = 3 with K = 15 (and n = 4 with K = 28,
+  where every solution has full planes in all directions). Also: 16 SATISFIABLE and 17 UNSATISFIABLE at n = 3, 28 and
+  29 at n = 4, 40 SATISFIABLE at n = 5 (models checked), and K = 95, 94 at n = 7 UNSATISFIABLE in 38 s and 96 s.
 - Line counts from the definition, by the guide's encoders and by the agent's `recount.py` independently: 49 lines / 49
   triples (n = 3), 148 / 376 (n = 4), 625 / 1858 (n = 5), 4429 / 16427 (n = 7); the agent's `c5.cpp` prints 16427 as well.
 - The agent's deliveries: each `MANIFEST.sha256` recomputed, equal; no file outside its result folder. Its programs were
@@ -150,27 +196,45 @@ Executed on 28-29 Nov 2026 (UTC 28 Nov) on the lab's server (6 cores, 12 GB, Ubu
     n = 5: a 40-point set found and checked; `completion_test` passes for n = 4 and n = 5 (the table of collinear
     triples against a separately written test, 41664 and 317750 triples; 200 small completion problems each against
     plain enumeration). Logs: `logs/a7-upper-2026-11-29/agent-replay/`.
+  - fourth delivery: its script `run.sh` was run whole (same two lines removed; `agent-replay/replay-c8.log`): witnesses
+    found and checked for n = 3 (15 and 16 points) and n = 4 (28), exhausted for 17 and 29; its `test` passes (its
+    planar lists against a second enumerator: 2 + 28, 11 + 204 and 132 + 15532 patterns for n = 3, 4, 7; 320 small
+    problems each for n = 3 and n = 4 against plain enumeration, for the completion search and for the full search);
+    the 35 cases at n = 7 end with `cnodes=26180 geom=769 cap=2869 arc=14163 leaves=0 gnodes=0 activations=13658
+    near_splits=2620`, the counters of its report, in 21 s. Control added by the guide (`check_c8_cases.py`,
+    `levels/check_c8_cases.log`): for n = 3 with K = 16 and 15 and for n = 4 with K = 28, every single case of the
+    agent's program was decided from the list of all solutions (brute force; all models of producer A) and compared
+    with the program's answer for that case alone: 24 of 24 agree (5 cases with a set, 19 without).
 
 ## Not covered
 
-- Nothing below 92 points.
-- For 93 and 92 points both methods use the plane lemma (a hand argument, written out above); for 94 points and above
-  producer A does not use it. No proof was kept for producer A's K = 94 run.
+- Nothing below 91 points.
+- For 93, 92 and 91 points both methods use the plane count (hand arguments, written out above); for 94 points and
+  above producer A does not use it. No proof was kept for producer A's K = 94 run.
+- For 91 points the agent's program also uses the symmetries of the grid to reduce the cases (a hand argument); the
+  guide's 854 cases use no symmetry. The clauses of (b) were controlled on the 3 x 3 x 3 grid only.
 - The proofs are DRAT proofs checked by drat-trim, a C program that is itself not formally verified. The step from the
-  343 cases to K = 92 is the propositional argument given above, not a machine-checked proof.
+  343 cases to K = 92, and from the 511 + 343 cases to K = 91, is the propositional argument given above, not a
+  machine-checked proof.
 - The 132 planar solutions were not compared one by one with an outside list, only their number with A000755.
-- The agent's exact completion search (used for 92 points only) was tested on small problems, not proved by machine.
+- The agent's exact completion search (used for 92 points only) and its propagation (91 points) were tested on small
+  problems, not proved by machine.
+- The 15532 thirteen-point planar solutions were not compared with an outside list; the agent's two enumerators agree.
 
 ## Guide's independent check
 
-The guide wrote producers A and B, so the independent check is the agent's work, and for 93 and 92 points the roles are
-symmetric: two programs by different authors, by different methods (CDCL with checked proofs; a search over planar
+The guide wrote producers A, B and C, so the independent check is the agent's work, and for 93, 92 and 91 points the
+roles are symmetric: two programs by different authors, by different methods (CDCL with checked proofs; a search over planar
 solutions with exact completion), sharing only the lemma. The guide read every line of the agent's programs (the
 collinearity test is the exact cross-product test; the union of the chosen full planes is a subset of any solution of that
 case; the pruning rules only discard branches that contain a collinear triple or cannot reach K points; the completion
 search branches on include/exclude for every remaining point), rebuilt and reran them with the same counters, and ran the
-agent's own test of its completion search. All methods give the same answer for every claim.
+agent's own test of its completion search. For 91 points the guide read `c8.cpp` and `test.cpp` line by line (the
+index of a common line inside two perpendicular planes; the interval rule; the activation of a domain only when a plane
+must hold at least 13 points; every branching rule a two-way or all-ways split; the reduction to 35 cases), reran the
+delivery, and compared the program case by case with brute force on small grids. All methods give the same answer for
+every claim.
 
 ## Verdict
 
-complete for the claims of this section: a(7) <= 97 (Withers) and a(7) <= 91 (ours).
+complete for the claims of this section: a(7) <= 97 (Withers) and a(7) <= 90 (ours).
