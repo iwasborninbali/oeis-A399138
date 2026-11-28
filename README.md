@@ -3,7 +3,7 @@
 <!-- oeis-status:begin -->
 **OEIS status** (lab registry, 28 Nov 2026):
 
-- [A399138](https://oeis.org/A399138), no three collinear in the n X n X n grid: a(1..6): **approved** (2026-11-13: gap found: upper-bound proofs for n = 5, 6 not retained). Certificate: partial.
+- [A399138](https://oeis.org/A399138), no three collinear in the n X n X n grid: a(1..6): **approved** (2026-11-28: upper bounds a(3) <= 16, a(4) <= 28, a(5) <= 40 now with checked DRAT proofs (the guide's encoders; n = 5 as 715 cases); the gap that remains is a(6) <= 64). Certificate: partial.
 - [A399138](https://oeis.org/A399138), delete our false comment on layer profiles; witness file n = 1..11 (a(9) >= 116, a(10) >= 138, a(11) >= 164): **approved** (2026-11-28: approved: the live entry (revision #43 of 18 Nov 2026) has the witness file and no layer-profile comment; no open draft (seen 28 Nov 2026)). Certificate: complete.
 - [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 90 by our own runs: **approved** (2026-11-28: approved: the live entry (revision #47 of Sat Nov 28 16:06 EST 2026) has the link title '...; computer-assisted proof that a(7) <= 90'; no editor's note). Certificate: complete.
 
