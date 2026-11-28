@@ -47,3 +47,74 @@ pending
 ## Verdict
 
 partial — The evidence and replay leave the gaps above, and the Guide's independent check is pending.
+
+---
+
+# Certificate for the upper bound on a(7) (29 Nov 2026)
+
+## Claim
+
+- No 98-point subset of the 7 x 7 x 7 grid is free of collinear triples; hence a(7) <= 97. First obtained by Edd Withers
+  (pull request https://github.com/elder-plinius/V3R1T4S/pull/1207, 20 Nov 2026; reported to us by e-mail on 25 Nov 2026).
+- No such subset with 97, 96 or 95 points either; hence **a(7) <= 94**. Ours, 29 Nov 2026.
+
+## Evidence
+
+| What | Repository path | Author and date | Coverage | Result | Independence / shared code or data |
+|---|---|---|---|---|---|
+| Producer: SAT formulation with a size constraint, solved with a DRAT proof, proof checked | `tools/a7_upper/encode_card.py`, `run_k.sh`, `check_proofs.sh`; logs in `logs/a7-upper-2026-11-29/` | the lab's guide (Claude), 29 Nov 2026 | K = 98, 97, 96, 95 points at n = 7 | UNSATISFIABLE each (CaDiCaL 1.7.3); each proof `s VERIFIED` by drat-trim | Written from the definition; shares nothing with Withers's package or with the agent's program |
+| The 98-point case in Withers's own formulation | `tools/a7_upper/encode_ceiling.py` | the lab's guide, 28 Nov 2026 | K = 98 | The guide's CNF and Withers's `ceiling98.cnf` are the same set of 17456 clauses; UNSATISFIABLE by CaDiCaL and by MiniSat; the guide's DRAT proof is accepted by drat-trim against Withers's file | Withers's package was read, none of its code was run |
+| Independent check: exhaustive "full planes" search, no SAT solver | `verification/chatgpt/2026-11-29-a7-upper/result/` (`planar.cpp`, `fullplanes.cpp`, `small.cpp`, `recount.py`, `REPORT.md`, logs) | a ChatGPT agent, thread `verify-a399138-a7-upper`, 29 Nov 2026 (task: `verification/chatgpt/2026-11-29-a7-upper/TASK.md`) | The same four claims | EXHAUSTED for d = 0, 1, 2, 3 (1, 343, 9261, 42875 selections of planes) | Own program from the definition; the archive it received did not contain the guide's encoder; a different method |
+
+Why the agent's search proves the claims: a coordinate plane of the cube holds at most 14 points (two per row), so a
+set of 98 - d points has at least 7 - d planes with exactly 14 points in each of the three directions; such a plane is one
+of the 132 fourteen-point solutions of the planar problem on the 7 x 7 grid; two perpendicular full planes must agree on
+their common line. The search tries every choice of 7 - d planes per direction and every assignment of planar solutions,
+and finds none compatible. This ignores all other constraints, so it can only err towards "possible": for d = 4 it does find
+an assignment and decides nothing.
+
+## Replay
+
+Executed on 28-29 Nov 2026 (UTC 28 Nov) on the lab's server (6 cores, 12 GB, Ubuntu 24.04), one core per run.
+
+- `python3 tools/a7_upper/encode_card.py 7 K runs/c_7_K.cnf` then `cadical runs/c_7_K.cnf runs/kK.drat` and
+  `drat-trim runs/c_7_K.cnf runs/kK.drat` (`tools/a7_upper/check_proofs.sh 98 97 96 95`). drat-trim built with gcc from
+  https://github.com/marijnheule/drat-trim at commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985 (not copied here).
+
+| K | CNF SHA-256 | solver time | DRAT proof: bytes, SHA-256 | drat-trim |
+|---|---|---|---|---|
+| 98 | `461c32edf0e3d52d17d3955466d81779e034f524f845611fad30e3ed5ec8a28c` | 0.3 s | 633270, `48ee76a6e28e0df78f9113e8d26bd127d95ec41643fd0577df6b5461b63f7361` | s VERIFIED, 0.4 s |
+| 97 | `5a8f046c823a26c14d16c9cd020535e4f3e22fa27e6ba0b2731823e4dc4c882a` | 17 s | 31451468, `8c8679df0f74baf5a248fb3ce81c6a9f326126cc39face0b0cae434d85ece7de` | s VERIFIED, 9 s |
+| 96 | `a57c6598e26dabae0a72211051c6b65af4fa26e0af4919c88b779cf5d79fdc13` | 160 s | 150676071, `31cc08215e124008b09db22ca163516a0e112ad7a48253d23cb427d9b9a2fd0e` | s VERIFIED, 90 s |
+| 95 | `c287d17b4572b85a821fb934d9151ab8b7f4578a239e66777b270f1e02cadd8c` | 729 s | 408616371, `3a31931088ed1bef49a10b9eea4c39fe0fdf19cc0b3dec8501942b1169917c02` | s VERIFIED, 778 s |
+
+  The proofs are not in the repository (up to 409 MB); the commands above regenerate them. Logs:
+  `logs/a7-upper-2026-11-29/` (`results.log`, `proofs.log`, the drat-trim outputs, the solver log for K = 95). The first
+  lines of `proofs.log` say "no verdict" because the script's first reading missed a carriage return in drat-trim's output;
+  the later lines and the drat-trim logs carry the verdicts.
+- Calibration of the same encoder on known values: n = 3: 16 points SATISFIABLE (model checked from the definition by
+  `check_model.py`), 17 UNSATISFIABLE; n = 4: 28 SATISFIABLE (checked), 29 UNSATISFIABLE; n = 5: 40 SATISFIABLE (checked).
+- Line counts from the definition, by the guide's encoders and by the agent's `recount.py` independently: 49 lines / 49
+  triples (n = 3), 148 / 376 (n = 4), 625 / 1858 (n = 5), 4429 / 16427 (n = 7).
+- The agent's delivery: `MANIFEST.sha256` recomputed, equal. Its programs were rebuilt here (`g++ -O3 -std=c++17`) and
+  rerun: the same small controls (n = 3: 16 found, 17 exhausted; n = 4: 28 found, 29 exhausted), both supplied
+  witnesses pass, and d = 0, 1, 2, 3 at n = 7 end in EXHAUSTED with the same numbers of cases and search nodes as in its
+  `run.log`. Two controls added by the guide: at n = 2 (where a(2) = 8 = 2 n^2) the relaxation does find an assignment;
+  and 132 is the seventh term of OEIS A000755.
+
+## Not covered
+
+- Nothing below 94: the agent's method stops deciding at 94 points; SAT runs for 94 and 93 points were still running
+  when this was written.
+- The proofs are DRAT proofs checked by drat-trim, a C program that is itself not formally verified.
+- The 132 planar solutions were not compared one by one with an outside list, only their number with A000755.
+
+## Guide's independent check
+
+The guide wrote the producer, so the independent check is the agent's recount. The guide read every line of the agent's
+programs, found the argument sound (a relaxation: it can only fail to prove), rebuilt and reran them, and added the two
+controls above. Both methods give the same answer for all four claims.
+
+## Verdict
+
+complete for the claims of this section: a(7) <= 97 (Withers) and a(7) <= 94 (ours).

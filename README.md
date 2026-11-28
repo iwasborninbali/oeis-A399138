@@ -18,6 +18,22 @@ Rules and the full registry: [athanor-oeis](https://github.com/iwasborninbali/at
 
 The witnesses also give a(7) ≥ 73, a(8) ≥ 94, a(9) ≥ 116, a(10) ≥ 138 and a(11) ≥ 164. These are lower bounds, not exact values. Eric W. Weisstein updated the OEIS bounds for 7 and 8; Pontus von Brömssen contributed the entry's connected-set observation. The asymptotic lower bound is due to A. Por and D. R. Wood.
 
+## Upper bound for a(7)
+
+73 <= a(7) <= 94. The elementary bound is 2 n^2 = 98. **Edd Withers** showed in November 2026 that no 98-point set exists
+(a(7) <= 97): a 98-point set would need exactly two points on every axis-parallel line, and the resulting SAT instance is
+unsatisfiable ([his package](https://github.com/elder-plinius/V3R1T4S/pull/1207)). We checked that with our own encoder
+and proof, and extended it: with a size constraint in place of "exactly two", sets of 97, 96 and 95 points are impossible
+as well, each with a DRAT proof accepted by drat-trim (`tools/a7_upper/`, `logs/a7-upper-2026-11-29/`). A ChatGPT agent
+confirmed all four cases independently by an exhaustive search over full coordinate planes
+(`verification/chatgpt/2026-11-29-a7-upper/`). Details and hashes: [CERTIFICATE.md](CERTIFICATE.md).
+
+```sh
+python3 tools/a7_upper/encode_card.py 7 95 c_7_95.cnf    # "a 95-point set exists"
+cadical c_7_95.cnf k95.drat                              # s UNSATISFIABLE (about 12 minutes on one core)
+drat-trim c_7_95.cnf k95.drat                            # s VERIFIED
+```
+
 ## Correction to a comment in the entry
 
 The entry's comment "Every optimum found has the same layer profile along all three axes ... at n = 5 this profile is

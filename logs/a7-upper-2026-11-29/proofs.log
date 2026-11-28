@@ -1,0 +1,8 @@
+2026-11-28T16:28:18Z n=7 K=98: solver exit 20 in 0 s; drat-trim: no verdict (exit 0, 0 s); cnf sha256 461c32edf0e3d52d; proof 633270 bytes sha256 48ee76a6e28e0df7
+2026-11-28T16:28:45Z n=7 K=97: solver exit 20 in 17 s; drat-trim: no verdict (exit 0, 9 s); cnf sha256 5a8f046c823a26c1; proof 31451468 bytes sha256 8c8679df0f74baf5
+2026-11-28T16:32:56Z n=7 K=96: solver exit 20 in 160 s; drat-trim: no verdict (exit 0, 90 s); cnf sha256 a57c6598e26dabae; proof 150676071 bytes sha256 31cc08215e124008
+2026-11-28T16:45:55Z n=7 K=95: proof from the earlier run; drat-trim: no verdict (exit 0, 779 s); cnf sha256 c287d17b4572b85a; proof 408616371 bytes sha256 3a31931088ed1bef
+2026-11-28T16:46:29Z n=7 K=98: drat-trim verdict read again from runs/k98.drat-trim.log: s VERIFIED (the lines above say 'no verdict' because the first reading missed a carriage return)
+2026-11-28T16:46:29Z n=7 K=97: drat-trim verdict read again from runs/k97.drat-trim.log: s VERIFIED (the lines above say 'no verdict' because the first reading missed a carriage return)
+2026-11-28T16:46:29Z n=7 K=96: drat-trim verdict read again from runs/k96.drat-trim.log: s VERIFIED (the lines above say 'no verdict' because the first reading missed a carriage return)
+2026-11-28T16:46:29Z n=7 K=95: drat-trim verdict read again from runs/k95.drat-trim.log: s VERIFIED (the lines above say 'no verdict' because the first reading missed a carriage return)
