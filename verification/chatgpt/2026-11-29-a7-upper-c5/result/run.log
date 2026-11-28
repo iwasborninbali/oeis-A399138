@@ -1,0 +1,67 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+time (GNU Time) UNKNOWN
+5
+400000 100000
+4294967296
+COMMAND g++ -O3 -std=c++17 -Wall -Wextra c5.cpp -o $bin/c5
+COMMAND /usr/bin/time -p $bin/c5 3 16 0 -1 0
+n=3 K=16 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=1 audit=0
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+Independent Python witness check: 16 points, 560 triples, zero collinear.
+COMMAND /usr/bin/time -p $bin/c5 3 17 0 -1 0
+n=3 K=17 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=2 audit=0
+EXHAUSTED range=0:27 cnodes=27 forcedbad=0 capbad=1 leaves=0 gnodes=0 directbad=0 leafcases=0
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p $bin/c5 3 16 0 -1 1
+n=3 K=16 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=1 audit=1
+WITNESS 0,0,0 0,0,1 0,1,0 0,1,2 0,2,1 0,2,2 1,0,0 1,0,2 1,2,0 1,2,2 2,0,1 2,0,2 2,1,0 2,1,2 2,2,0 2,2,1
+SAT case=0
+real 0.00
+user 0.00
+sys 0.00
+exit=2
+Independent Python witness check: 16 points, 560 triples, zero collinear.
+COMMAND /usr/bin/time -p $bin/c5 3 17 0 -1 1
+n=3 K=17 patterns=2 planar_nodes=15 triples=49
+cases=27 range=0:27 full=2 audit=1
+EXHAUSTED range=0:27 cnodes=29 forcedbad=0 capbad=2 leaves=2 gnodes=0 directbad=0 leafcases=1
+real 0.00
+user 0.00
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p $bin/c5 7 95 0 -1 0
+n=7 K=95 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=4 audit=0
+EXHAUSTED range=0:42875 cnodes=43099 forcedbad=0 capbad=0 leaves=0 gnodes=0 directbad=0 leafcases=0
+real 0.46
+user 0.45
+sys 0.00
+exit=0
+COMMAND /usr/bin/time -p $bin/c5 7 94 0 -1 0
+n=7 K=94 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=3 audit=0
+EXHAUSTED range=0:42875 cnodes=61283 forcedbad=48 capbad=0 leaves=0 gnodes=0 directbad=0 leafcases=0
+real 0.45
+user 0.44
+sys 0.01
+exit=0
+COMMAND /usr/bin/time -p $bin/c5 7 94 0 -1 1
+n=7 K=94 patterns=132 planar_nodes=53246 triples=16427
+cases=42875 range=0:42875 full=3 audit=1
+EXHAUSTED range=0:42875 cnodes=62723 forcedbad=0 capbad=0 leaves=768 gnodes=0 directbad=768 leafcases=12
+real 0.47
+user 0.46
+sys 0.00
+exit=0
