@@ -1,0 +1,26 @@
+# 2026-11-29T01:05:12Z tools/a7_upper/fetch_withers_package.sh OUTDIR (run at guide-home)
+source: https://raw.githubusercontent.com/eddwithers/VeritasX at commit 0619155eb4a168f8634c083fa56d8b0069e8018c
+SHA256SUMS: 8678b9a151a2d4cfccee82cbf30aa1d4a520d72f4f7be40301a06ff7c79f1ecf (as recorded)
+HOW_WE_FOUND_IT.md: OK
+INDEX.csv: OK
+README.md: OK
+RUN_IT_YOURSELF.md: OK
+how-we-built-it/PREREG.md: OK
+how-we-built-it/make_cnf.py: OK
+how-we-built-it/n3l.py: OK
+object/ceiling98.cnf: OK
+object/ceiling98.drat: OK
+panel/criterion.md: OK
+panel/gate.md: OK
+panel/novelty.md: OK
+panel/reproduce.md: OK
+the-record-we-beat/SNAPSHOT.md: OK
+the-record-we-beat/arxiv-2609.25133.html: OK
+the-record-we-beat/oeis-A399138.html: OK
+verify-it-yourself/RECEIPTS.md: OK
+verify-it-yourself/check_a7_le_97.py: OK
+verify-it-yourself/drat-trim-LICENSE: OK
+verify-it-yourself/drat-trim.c: OK
+verify-it-yourself/run_checks.sh: OK
+files: 21, all as listed
+exit 0

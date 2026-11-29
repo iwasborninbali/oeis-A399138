@@ -14,6 +14,16 @@ OEIS term, shifted-term and keyword searches were not completed; no broad recent
   https://github.com/elder-plinius/V3R1T4S/pull/1207, opened 20 Nov 2026 (a CNF of 343 variables and 17456 clauses with a
   DRAT proof). He wrote to Aleksei Kudriashov on 25 Nov 2026. This is, as far as we know, the first bound below 98, and it
   is his. We read his package and checked the claim with our own programs (see `CERTIFICATE.md`).
+  On 28 Nov 2026 (17:41 UTC) he answered our reply by e-mail: he agrees to be named as Edd Withers in this repository
+  and in the OEIS entry, with AI assistance acknowledged; he says the bounds below 97 are our work, not his; and he gives
+  a link that does not depend on the pull request's fate, pinned to the commit:
+  https://github.com/eddwithers/VeritasX/tree/0619155eb4a168f8634c083fa56d8b0069e8018c/known-knowns/no-three-collinear-cube-a399138/2026-11-20-anonymous-bacd0335-581ba695
+  (he wrote it with the fork's earlier name `eddwithers/V3R1T4S`, which redirects there). That commit, 0619155, is the
+  head of the pull request, its only commit, so it is the package we read on 28 Nov. The package's own title is
+  "a(7) <= 97: the 7x7x7 no-three-in-line cube ceiling drops below 98"; its licence is the upstream repository's
+  (AGPL-3.0). `tools/a7_upper/fetch_withers_package.sh` fetches it at that commit and checks all 21 files against its own
+  `SHA256SUMS` (run on 29 Nov 2026: `logs/a7-upper-2026-11-29/withers-package-fetch.log`). He allowed a copy here; there is
+  none, because third-party material is linked in our repositories, not copied.
 - Ours: no set of 97, 96, 95, 94, 93, 92 or 91 points, hence a(7) <= 90 (29 Nov 2026): by extending his counting idea with a
   size constraint and, from 94 points down, with the count of full and nearly full coordinate planes; and independently by a ChatGPT
   agent's exhaustive search over full coordinate planes.

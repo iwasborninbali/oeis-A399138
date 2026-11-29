@@ -132,8 +132,14 @@ complete for the claims of this section: a(3) <= 16, a(4) <= 28, a(5) <= 40.
 
 ## Claim
 
-- No 98-point subset of the 7 x 7 x 7 grid is free of collinear triples; hence a(7) <= 97. First obtained by Edd Withers
-  (pull request https://github.com/elder-plinius/V3R1T4S/pull/1207, 20 Nov 2026; reported to us by e-mail on 25 Nov 2026).
+- No 98-point subset of the 7 x 7 x 7 grid is free of collinear triples; hence a(7) <= 97. First obtained by Edd Withers,
+  with AI assistance (pull request https://github.com/elder-plinius/V3R1T4S/pull/1207, 20 Nov 2026; reported to us by e-mail on
+  25 Nov 2026; named with his consent, e-mail of 28 Nov 2026). His package at its pinned commit, which is the pull
+  request's head:
+  https://github.com/eddwithers/VeritasX/tree/0619155eb4a168f8634c083fa56d8b0069e8018c/known-knowns/no-three-collinear-cube-a399138/2026-11-20-anonymous-bacd0335-581ba695
+  (`tools/a7_upper/fetch_withers_package.sh` fetches it and checks its 21 files against its own `SHA256SUMS`, SHA-256
+  8678b9a151a2d4cfccee82cbf30aa1d4a520d72f4f7be40301a06ff7c79f1ecf; log of 29 Nov 2026 in
+  `logs/a7-upper-2026-11-29/withers-package-fetch.log`).
 - No such subset with 97, 96, 95, 94, 93, 92 or 91 points either; hence **a(7) <= 90**. Ours, 29 Nov 2026.
 
 ## The plane lemma (used below for 94 points and fewer)

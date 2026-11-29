@@ -22,7 +22,8 @@ The witnesses also give a(7) ≥ 73, a(8) ≥ 94, a(9) ≥ 116, a(10) ≥ 138 an
 
 73 <= a(7) <= 90. The elementary bound is 2 n^2 = 98. **Edd Withers** showed in November 2026 that no 98-point set exists
 (a(7) <= 97): a 98-point set would need exactly two points on every axis-parallel line, and the resulting SAT instance is
-unsatisfiable ([his package](https://github.com/elder-plinius/V3R1T4S/pull/1207)). We checked that with our own encoder
+unsatisfiable ([his package, pinned to its commit](https://github.com/eddwithers/VeritasX/tree/0619155eb4a168f8634c083fa56d8b0069e8018c/known-knowns/no-three-collinear-cube-a399138/2026-11-20-anonymous-bacd0335-581ba695), prepared with AI assistance; first sent as
+[pull request 1207](https://github.com/elder-plinius/V3R1T4S/pull/1207)). He agreed to be named here and in the OEIS entry (e-mail of 28 Nov 2026). We checked that with our own encoder
 and proof, and extended it in three steps (29 Nov 2026):
 
 - With a size constraint in place of "exactly two", sets of 97, 96 and 95 points are impossible as well, each with a DRAT
