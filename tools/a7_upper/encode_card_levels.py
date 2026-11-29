@@ -24,7 +24,8 @@ Soundness of "UNSAT => no set of K points": from an admissible S with |S| >= K t
 arguments above. So an admissible set of at least K points gives a model in which the auxiliaries mean what they say.
 
 Cases: CASE = "c0,c1,c2", one token per direction: a number v adds the unit clause t_((a,v),0) ("the plane a = v is
-full"), the token "-" adds the unit clauses not t_((a,v),0) for all v ("no plane of direction a is full"). For each
+full"), the token "-" adds the unit clauses not t_((a,v),0) for all v ("no plane of direction a is full"), the token
+"x" adds nothing (a direction described by PROFILES instead). For each
 direction the n+1 tokens cover every truth assignment of the t_((a,v),0), so if every one of the (n+1)^3 cases is
 unsatisfiable, no model exists, in particular not the one built from a K-point set above.
  (5) Only in a case with the token "-" for direction a, and only when D = n: in the model built from a set of
@@ -156,7 +157,9 @@ for a in range(3):
     at_most_false(lits, D)
     if case is not None:
         tok = case[a]
-        if tok == '-':
+        if tok == 'x':                                        # nothing said about this direction by CASE
+            pass
+        elif tok == '-':
             for v in range(n):
                 clauses.append((-T[(a, v, 0)],))
                 if D == n:                                    # (5)

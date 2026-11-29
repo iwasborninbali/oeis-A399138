@@ -38,15 +38,31 @@ Full SAT proof regeneration was not replayed: the split-case proof traces were n
 
 ## Not covered
 
-Witnesses alone establish lower bounds, not exactness. The n=5 and n=6 upper bounds rest on stored SAT solver reports: DRAT traces for split cases are absent; encoding, symmetry and UNSAT results need independent proof. The full written upper-bound argument for n=3 and n=4 was not independently checked here. (Since 29 Nov 2026 the upper bounds for n = 3, 4 and 5 have checked proofs from a separately written program: see the next section. For n = 6 the gap stands.) The claim about two full outer faces and the restricted optimum 39 were not separately replayed. The Guide check is pending.
+Witnesses alone establish lower bounds, not exactness. The n=5 and n=6 upper bounds rest on stored SAT solver reports: DRAT traces for split cases are absent; encoding, symmetry and UNSAT results need independent proof. The full written upper-bound argument for n=3 and n=4 was not independently checked here. (Since 29 Nov 2026 the upper bounds for n = 3, 4, 5 and 6 have checked proofs from a separately written program: see the next two sections.) The claim about two full outer faces and the restricted optimum 39 (statements of the paper, not of the OEIS entry) were not separately replayed.
 
 ## Guide's independent check
 
-pending
+29 Nov 2026, the lab's guide (Claude), on the lab's server:
+
+- Lower bounds: `tools/check_witnesses_guide.py`, written from the definition and sharing no code with `check_table.py`
+  (a point set fails when some line through two of its points holds a third; for n <= 7 also the cross product of every
+  triple). All eleven configurations of `witnesses/a399138.txt` pass, with sizes 1, 8, 16, 28, 40, 64, 73, 94, 116, 138,
+  164; so does the file attached to the OEIS entry (`a399138_1.txt`, SHA-256 45aff4bd...: the same eleven plus the
+  second 40-point configuration for n = 5). The checker rejects a set with a collinear triple and a point out of range.
+  Log: `logs/small-upper-2026-11-29/witnesses-guide.log`.
+- The second 40-point configuration for n = 5 (`witnesses/A399138_n5_40_nonuniform_cube.txt`): 40 distinct points, layer
+  counts 8,8,7,9,8 along x, 9,8,7,9,7 along y and 8,8,8,8,8 along z, counted by the guide. So an optimal set need not
+  have the same number of points in every layer, which is why the old comment was deleted.
+- Upper bounds: a(1) <= 1 (one point) and a(2) <= 8 = 2 n^2 are elementary; a(3) <= 16, a(4) <= 28, a(5) <= 40: next
+  section; a(6) <= 64: the section after it. Each has DRAT proofs accepted by drat-trim, from programs written
+  separately from the computation behind the published values.
+- Not checked by the guide: the paper's statements beyond the entry (two full outer faces; the restricted optimum 39).
 
 ## Verdict
 
-partial — The evidence and replay leave the gaps above, and the Guide's independent check is pending.
+complete since 29 Nov 2026 for the claims listed above: the lower bounds by witnesses checked with two separately
+written programs, the upper bounds for n = 3..6 by the next two sections. (13 Nov 2026: partial, for the gaps named
+under "Not covered" as they then stood.)
 
 ---
 
@@ -58,8 +74,8 @@ partial — The evidence and replay leave the gaps above, and the Guide's indepe
 - No 29-point subset of the 4 x 4 x 4 grid; hence a(4) <= 28.
 - No 41-point subset of the 5 x 5 x 5 grid; hence a(5) <= 40.
 
-With the witnesses of the first section these are the values a(3) = 16, a(4) = 28, a(5) = 40. Nothing is claimed here
-for n = 6.
+With the witnesses of the first section these are the values a(3) = 16, a(4) = 28, a(5) = 40. For n = 6 see the next
+section.
 
 ## Evidence
 
@@ -108,9 +124,7 @@ built from https://github.com/marijnheule/drat-trim at commit 2e3b2dc0ecf938addb
 
 ## Not covered
 
-- a(6) <= 64: still rests on the stored solver reports of the first section. Measured on 29 Nov 2026: with the profiles
-  of two directions given, the balanced cases of the 65-point question (2,1,1,1,1,1) give no answer in 100 s; a finer
-  split is needed.
+- a(6) <= 64 is not part of this section: it has its own, the next one (1728 cases, the same day).
 - The proofs are DRAT proofs checked by drat-trim, a C program that is itself not formally verified. The step from the
   715 cases to the claim is the written argument above, not a machine-checked proof.
 - No ChatGPT agent recount was made for these three bounds; the second, separately written program is the earlier
@@ -125,6 +139,97 @@ computation.
 ## Verdict
 
 complete for the claims of this section: a(3) <= 16, a(4) <= 28, a(5) <= 40.
+
+---
+
+# Certificate for the upper bound a(6) <= 64 (29 Nov 2026)
+
+## Claim
+
+- No 65-point subset of the 6 x 6 x 6 grid is free of collinear triples; hence a(6) <= 64.
+
+With the 64-point witness of the first section this is the value a(6) = 64.
+
+## Evidence
+
+| What | Repository path | Author and date | Coverage | Result | Independence / shared code or data |
+|---|---|---|---|---|---|
+| The computation behind the published value | `logs/no3_3d/proof_n6/` (484 + 748 cases), `docs/paper.tex` | Athanor lab, AI assisted; date not stated in the repository (the entry dates from 19 Aug 2026) | n = 6, 65 points, cases with symmetry reduction | UNSATISFIABLE reported for every case; no proof traces kept | The producer; its case coverage was audited on 13 Nov 2026 (first section) |
+| Independent check with proofs: 1728 cases, every DRAT proof checked | `tools/a7_upper/encode_card_levels.py`, `make_cases_n6.py`, `run_cases.sh`, `check_cases_n6.py`, `control_mix.py`, `control_n6_witness.py`; `logs/small-upper-2026-11-29/` | the lab's guide (Claude), 29 Nov 2026 | 65 points at n = 6 | UNSATISFIABLE in every case; all 1728 proofs `s VERIFIED` by drat-trim | Shares nothing with the earlier computation: another encoder, another case split, no symmetry reduction |
+
+Why the 1728 cases cover everything. Let S be a set of exactly 65 points of the 6 x 6 x 6 grid with no three collinear (a
+larger admissible set contains one). A coordinate plane holds at most 12 points of S (six parallel lines, two each); its
+deficit is 12 minus that number. The six planes of one direction partition the grid, so their deficits add up to
+72 - 65 = 7. Hence in each direction either some plane is full (deficit 0), or all six deficits are positive, and then
+they are 2, 1, 1, 1, 1, 1 in some order. A case names, for each of the three directions, one of these twelve
+possibilities: "the plane number v is full" (CASE token v: the unit clause t_((a,v),0) of the encoder) or one of the six
+orders (CASE token x with PROFILES: in every plane of that direction, for either in-plane direction, exactly d of the
+12 line auxiliaries are false, where d is the plane's deficit; clauses (7) of the encoder). That is 12^3 = 1728 cases.
+Set every auxiliary to the truth of its meaning for S: clauses (1)-(4) hold as explained in the a(7) section, in each
+direction at least one of the twelve possibilities is true of S, and S with these auxiliaries satisfies what that
+possibility adds. So S would be a model of at least one case formula. All 1728 are unsatisfiable, so there is no S.
+
+## Replay
+
+Executed on 29 Nov 2026 WITA (UTC 28 and 29 Nov) on the lab's server (6 cores, 12 GB, Ubuntu 24.04), CaDiCaL 1.7.3,
+drat-trim built from https://github.com/marijnheule/drat-trim at commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985. Logs in
+`logs/small-upper-2026-11-29/`.
+
+- `tools/a7_upper/make_cases_n6.py A.txt B.txt` writes the two case lists: 1512 cases with a full plane in at least one
+  direction, 216 with none. They equal, byte for byte, the lists that were run (`cases-n6-65-with-a-full-plane.txt`,
+  SHA-256 511ac5de...; `cases-n6-65-no-full-plane.txt`, SHA-256 acd88ce5...).
+- `N=6 ARG4=3 ENC=encode_card_levels.py TAG=n6 LIMIT=3600 tools/a7_upper/run_cases.sh 65 cases-n6-65-with-a-full-plane.txt 2`:
+  each case is encoded, solved by `cadical` with a proof, and the proof is checked by `drat-trim`. All 1512 cases
+  UNSATISFIABLE with `s VERIFIED` (`cases-n6-65-full.log`, one line per case with the CNF's SHA-256): solver 814 s in
+  all, the slowest case 2.3 s; proof checking 916 s; proofs 1.56 GB.
+- The 216 cases without a full plane (`TAG=n6-balanced LIMIT=14400`) were run by two invocations at once, one through
+  the list from its start (3 processes) and one from its end (2 processes), both writing `cases-n6-65-balanced.log`.
+  Where they met, three cases (0:1,1,1,2,1,1;1:1,1,1,1,2,1 with 2:1,1,1,2,1,1, 2:1,1,1,1,2,1 and 2:1,1,1,1,1,2) were
+  worked on by both at the same time under the same file names. Their six lines in that log are not counted (three of
+  them are visibly damaged: no verdict or no hash, one process having removed the other's files). These three cases
+  were run again alone (`cases-n6-65-overlap-rerun.txt`, `cases-n6-65-balanced-rerun.log`): UNSATISFIABLE, `s VERIFIED`,
+  the same CNF hashes. Counted lines for the 216 cases: all UNSATISFIABLE with `s VERIFIED`; solver 15702 s in all (46 s
+  to 186 s a case, median 70 s); proof checking 20179 s (at most 246 s a case); proofs 13.2 GB.
+- In all: 1728 cases, solver 16516 s, proof checking 21095 s, proofs 14.7 GB (removed after the check; a rerun
+  regenerates them).
+- Audit of the logs: `tools/a7_upper/check_cases_n6.py logs/small-upper-2026-11-29 --rehash 6` builds the 1728 cases
+  anew, requires for each a line UNSATISFIABLE with `s VERIFIED` and a CNF hash (for the three overlapping cases only
+  the rerun's line), then encodes every case again and compares the SHA-256 of the CNF with the logged one:
+  "all 1728 CNFs encoded again; every SHA-256 equals the logged one", `AUDIT PASSED` (`check_cases_n6.log`).
+- Control of the mixed cases on small grids (`tools/a7_upper/control_mix.py`, `control_mix.log`): for n = 3 with K = 15
+  (all 90 admissible sets of at least 15 points by brute force) and n = 4 with K = 27 (D = n + 1 as here; the 430
+  models of the plain encoder `encode_card.py`): in every set of exactly K points each direction has a full plane or a
+  profile of the stated kind; every such set is a model of every case that is true of it (112 and 1088 checks); and
+  no case (all 64 and all 512) has a model, on the point variables, outside the admissible sets of at least K points.
+- Control at n = 6 itself (`tools/a7_upper/control_n6_witness.py`, `control_n6_witness.log`): with the 64-point
+  configuration of the witness file fixed on the point variables, the formula for K = 64 is satisfiable with the
+  configuration's own profiles (deficits 0,2,2,2,2,0 in each direction) and with each of the 27 choices of full-plane
+  tokens true of it, unsatisfiable with each of 60 wrong profiles, and unsatisfiable for K = 65. The same for the
+  40-point configuration at n = 5 and the 28-point one at n = 4. So the encoder does not reject a real set at n = 6.
+- Measured before the split was chosen: with the profiles of only two directions given, a case without a full plane
+  gave no answer in 100 s; with all three it takes one to three minutes.
+
+## Not covered
+
+- The proofs are DRAT proofs checked by drat-trim, a C program that is itself not formally verified. The step from the
+  1728 cases to the claim is the written argument above, not a machine-checked proof.
+- On the control grids no set lacks a full plane in all three directions (at n = 3, K = 15 at most two directions; at
+  n = 4, K = 27 at most one), so `control_mix.py` tests the truth of a case with three profiles on no set. Profile
+  clauses in all three directions are tested by `control_profiles.py` (previous section) and by the control at n = 6.
+- No ChatGPT agent recount was made for this bound; the second, separately written program is the earlier
+  computation, which kept no proofs.
+- The proofs are not kept (14.7 GB); the logs hold the hash of every formula, not of every proof.
+
+## Guide's independent check
+
+The guide wrote the encoder, the case lists, the audit and the controls, ran them and read the logs. The result agrees
+with the lab's earlier computation (484 + 748 cases with symmetry reduction), which the guide did not rerun; unlike it,
+this one leaves proofs that a separate checker accepted. The 64-point witness was checked from the definition by the
+guide's `tools/check_witnesses_guide.py`.
+
+## Verdict
+
+complete for the claim of this section: a(6) <= 64.
 
 ---
 

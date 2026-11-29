@@ -1,2 +1,6 @@
 2026-11-28T22:10:07Z n=5 K=41 (encode_card_levels.py, cases-n5-41-x-profiles.txt): 715 cases, 714 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 1 other; wall 3557 s; slowest solver time 548.4 s
 2026-11-28T22:48:31Z n=5 K=41 (encode_card_levels.py, cases-n5-41-rerun.txt): 1 cases, 1 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 0 other; wall 2279 s; slowest solver time 648.9 s
+2026-11-28T23:15:13Z n=6 K=65 (encode_card_levels.py, cases-n6-65-with-a-full-plane.txt): 1512 cases, 1512 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 0 other; wall 1182 s; slowest solver time 2.3 s
+2026-11-29T01:04:59Z n=6 K=65 (encode_card_levels.py, cases-n6-65-no-full-plane.reversed.txt): 216 cases, 216 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 2 other; wall 6556 s; slowest solver time 186.1 s
+2026-11-29T01:05:11Z n=6 K=65 (encode_card_levels.py, cases-n6-65-no-full-plane.txt): 216 cases, 217 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 2 other; wall 7780 s; slowest solver time 186.1 s
+2026-11-29T01:09:17Z n=6 K=65 (encode_card_levels.py, cases-n6-65-overlap-rerun.txt): 3 cases, 3 UNSATISFIABLE with VERIFIED proof, 0 SATISFIABLE, 0 other; wall 185 s; slowest solver time 80.7 s

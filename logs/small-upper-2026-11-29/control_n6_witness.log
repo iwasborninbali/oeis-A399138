@@ -1,0 +1,6 @@
+# 2026-11-29T01:14:39Z python3 tools/a7_upper/control_n6_witness.py (run at guide-home)
+n = 4: the 28-point configuration, deficits [[0, 2, 2, 0], [0, 2, 2, 0], [0, 2, 2, 0]]: accepted with its own profiles and with each of the 27 choices of full-plane tokens true of it; rejected with each of 18 wrong profiles; rejected at K = 29
+n = 5: the 40-point configuration, deficits [[2, 2, 2, 2, 2], [2, 2, 2, 2, 2], [2, 2, 2, 2, 2]]: accepted with its own profiles and with each of the 1 choices of full-plane tokens true of it; rejected with each of 60 wrong profiles; rejected at K = 41
+n = 6: the 64-point configuration, deficits [[0, 2, 2, 2, 2, 0], [0, 2, 2, 2, 2, 0], [0, 2, 2, 2, 2, 0]]: accepted with its own profiles and with each of the 27 choices of full-plane tokens true of it; rejected with each of 60 wrong profiles; rejected at K = 65
+CONTROL PASSED
+exit 0

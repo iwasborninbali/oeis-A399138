@@ -1,0 +1,32 @@
+# 2026-11-29T01:13:56Z python3 tools/check_witnesses_guide.py (run at guide-home)
+n = 1: 1 distinct points in range, no three collinear (0 lines through pairs, none with a third point)
+n = 2: 8 distinct points in range, no three collinear (28 lines through pairs, none with a third point)
+n = 3: 16 distinct points in range, no three collinear (120 lines through pairs, none with a third point)
+n = 4: 28 distinct points in range, no three collinear (378 lines through pairs, none with a third point)
+n = 5: 40 distinct points in range, no three collinear (780 lines through pairs, none with a third point)
+n = 6: 64 distinct points in range, no three collinear (2016 lines through pairs, none with a third point)
+n = 7: 73 distinct points in range, no three collinear (2628 lines through pairs, none with a third point)
+n = 8: 94 distinct points in range, no three collinear (4371 lines through pairs, none with a third point)
+n = 9: 116 distinct points in range, no three collinear (6670 lines through pairs, none with a third point)
+n = 10: 138 distinct points in range, no three collinear (9453 lines through pairs, none with a third point)
+n = 11: 164 distinct points in range, no three collinear (13366 lines through pairs, none with a third point)
+sizes: 1, 8, 16, 28, 40, 64, 73, 94, 116, 138, 164
+WITNESSES PASS
+exit 0
+
+# 2026-11-29T01:14:05Z the same check on the file attached to the OEIS entry, https://oeis.org/A399138/a399138_1.txt (SHA-256 45aff4bd675bc02c4fbdf597a055c47c0ab65acdf04fc973116284f162829100)
+n = 1: 1 distinct points in range, no three collinear (0 lines through pairs, none with a third point)
+n = 2: 8 distinct points in range, no three collinear (28 lines through pairs, none with a third point)
+n = 3: 16 distinct points in range, no three collinear (120 lines through pairs, none with a third point)
+n = 4: 28 distinct points in range, no three collinear (378 lines through pairs, none with a third point)
+n = 5: 40 distinct points in range, no three collinear (780 lines through pairs, none with a third point)
+n = 6: 64 distinct points in range, no three collinear (2016 lines through pairs, none with a third point)
+n = 7: 73 distinct points in range, no three collinear (2628 lines through pairs, none with a third point)
+n = 8: 94 distinct points in range, no three collinear (4371 lines through pairs, none with a third point)
+n = 9: 116 distinct points in range, no three collinear (6670 lines through pairs, none with a third point)
+n = 10: 138 distinct points in range, no three collinear (9453 lines through pairs, none with a third point)
+n = 11: 164 distinct points in range, no three collinear (13366 lines through pairs, none with a third point)
+n = 5: 40 distinct points in range, no three collinear (780 lines through pairs, none with a third point)
+sizes: 1, 8, 16, 28, 40, 64, 73, 94, 116, 138, 164, 40
+WITNESSES PASS
+exit 0

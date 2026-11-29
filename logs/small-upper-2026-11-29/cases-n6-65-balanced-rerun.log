@@ -1,0 +1,3 @@
+case x,x,x none 0:1,1,1,2,1,1;1:1,1,1,1,2,1;2:1,1,1,1,2,1 : s UNSATISFIABLE in 70.4 s ; drat-trim: s VERIFIED in 93 s ; cnf sha256 4ca2fc66660281d4c6727c39a038e9df4114ca772ac3bb43a323d92a8c163a0c ; proof 58496655 bytes
+case x,x,x none 0:1,1,1,2,1,1;1:1,1,1,1,2,1;2:1,1,1,2,1,1 : s UNSATISFIABLE in 73.6 s ; drat-trim: s VERIFIED in 95 s ; cnf sha256 767ffc87e44c829e2360c7b450a91c6fb9afbb47c207e607f8e32c9e001a2306 ; proof 60325350 bytes
+case x,x,x none 0:1,1,1,2,1,1;1:1,1,1,1,2,1;2:1,1,1,1,1,2 : s UNSATISFIABLE in 80.7 s ; drat-trim: s VERIFIED in 104 s ; cnf sha256 3fe80f5a7801ff18373eb8019e5af15fe190179dd3dd036c0af556845c19f45f ; proof 62861524 bytes

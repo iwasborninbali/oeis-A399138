@@ -1,0 +1,6 @@
+# 2026-11-29T01:13:12Z python3 tools/a7_upper/control_mix.py (run at guide-home from this repository)
+n=3 K=15 J=3: 90 admissible sets of at least 15 points, 88 of exactly 15 (brute force); L holds; sets by number of directions without a full plane (0,1,2,3): [40, 24, 24, 0]; A 112 true cases hold; D 64 cases have no model outside the reference
+n=4: the plain encoder has 430 models at K=27
+n=4 K=27 J=3: 430 admissible sets of at least 27 points, 416 of exactly 27 (all models of encode_card.py); L holds; sets by number of directions without a full plane (0,1,2,3): [392, 24, 0, 0]; A 1088 true cases hold; D 512 cases have no model outside the reference
+CONTROL PASSED
+exit 0

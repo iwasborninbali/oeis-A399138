@@ -1,0 +1,6 @@
+# 2026-11-29T01:11:05Z python3 tools/a7_upper/check_cases_n6.py logs/small-upper-2026-11-29 --rehash 6
+1728 cases: 1512 with a full plane in some direction, 216 with none; every one has a line UNSATISFIABLE with drat-trim's VERIFIED and a CNF hash (3 of them from the rerun; the 6 lines of the overlapping runs, 3 of them damaged, are not counted)
+counted lines: solver 16516 s, proof checking 21095 s, proofs 14733239954 bytes
+rehash: all 1728 CNFs encoded again; every SHA-256 equals the logged one
+AUDIT PASSED
+exit 0
