@@ -1,12 +1,12 @@
 # OEIS A399138: no three collinear points in a cube
 
 <!-- oeis-status:begin -->
-**OEIS status** (lab registry, 4 Dec 2026):
+**OEIS status** (lab registry, 5 Dec 2026):
 
 - [A399138](https://oeis.org/A399138), no three collinear in the n X n X n grid: a(1..6): **approved** (2026-11-29: a(6) <= 64 with checked DRAT proofs (1728 cases); the guide's witness check; certificate complete: the gap of 13 Nov is closed). Certificate: complete.
 - [A399138](https://oeis.org/A399138), delete our false comment on layer profiles; witness file n = 1..11 (a(9) >= 116, a(10) >= 138, a(11) >= 164): **approved** (2026-11-28: approved: the live entry (revision #43 of 18 Nov 2026) has the witness file and no layer-profile comment; no open draft (seen 28 Nov 2026)). Certificate: complete.
 - [A399138](https://oeis.org/A399138), upper bound for a(7): a(7) <= 97 reported by Edd Withers (25 Nov 2026); a(7) <= 90 by our own runs: **approved** (2026-11-28: approved: the live entry (revision #47 of Sat Nov 28 16:06 EST 2026) has the link title '...; computer-assisted proof that a(7) <= 90'; no editor's note). Certificate: complete.
-- [A399138](https://oeis.org/A399138), link to Edd Withers's package for a(7) <= 97, under his name (credit for the first bound below 98): **proposed** (2026-12-02: an editor, Andrew Howroyd, edited the draft (edits #56 and #57, Wed Dec 02 14:14 EST 2026): Zihan Zhuang's comment shortened to 'a(7) >= 74. - Zihan Zhuang, Dec 02 2026', his link kept, the draft proposed again; our line for Edd Withers unchanged; no note in the discussion). Certificate: complete.
+- [A399138](https://oeis.org/A399138), link to Edd Withers's package for a(7) <= 97, under his name (credit for the first bound below 98): **approved** (2026-12-05: approved: the live entry (revision #59 of Dec 05 2026 01:21 EST) has our link line for Edd Withers ('a(7) <= 97 ...') unchanged, and Zihan Zhuang's comment 'a(7) >= 74' with his link; no editor's note; seen by the watcher 2026-12-05 06:29 UTC). Certificate: complete.
 
 Rules and the full registry: [athanor-oeis](https://github.com/iwasborninbali/athanor-oeis/blob/main/REGISTRY.md).
 <!-- oeis-status:end -->
